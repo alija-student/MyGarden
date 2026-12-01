@@ -1,0 +1,17 @@
+bezeichnung;typ;material;laenge_m;breite_m;hoehe_staerke_m;farbe;einheit;preis
+Feinsteinzeugplatte Quarzit;terrassenplatte;keramik;0.60;0.60;0.02;anthrazit;m2;44.90
+Feinsteinzeugplatte Holzoptik;terrassenplatte;keramik;1.20;0.30;0.02;braun;m2;52.00
+Granitplatte geflammt;terrassenplatte;naturstein;0.60;0.40;0.03;grau;m2;49.00
+Betonplatte gestrahlt;terrassenplatte;beton;0.50;0.50;0.04;grau;m2;28.50
+Travertinplatte getrommelt;terrassenplatte;naturstein;0.60;0.40;0.03;beige;m2;59.00
+Rechteckpflaster Beton;pflasterstein;beton;0.20;0.10;0.08;grau;m2;19.90
+Granit-Kleinpflaster;pflasterstein;naturstein;0.10;0.10;0.08;grau;m2;48.00
+Ökopflaster Rasenfuge;pflasterstein;beton;0.20;0.20;0.08;grau;m2;24.90
+Bruchsteinmauer Kalkstein;mauerstein;naturstein;0.40;0.20;0.15;beige;m2;145.00
+Schalungsstein Beton;mauerstein;beton;0.50;0.25;0.25;grau;stueck;4.20
+Ziermauerstein gespalten;mauerstein;beton;0.40;0.20;0.15;anthrazit;stueck;6.80
+Gabionenkorb Drahtgitter;mauerstein;metall;1.00;0.30;1.00;silber;stueck;89.00
+Winkelstütze / L-Stein;winkelstuetze;beton;0.50;0.40;0.80;grau;stueck;49.00
+Blockstufe Granit;blockstufe;naturstein;1.00;0.35;0.15;grau;stueck;65.00
+Mähkante / Rasenkante Beton;rasenkante;beton;0.22;0.10;0.045;grau;lfm;8.90
+Rasenkante Cortenstahl;rasenkante;metall;1.00;0.002;0.15;rost;lfm;14.50

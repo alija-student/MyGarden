@@ -1,0 +1,997 @@
+Git Repository – Fullstack-Projekt mit Scrum
+1. Ziel
+
+Dieses Dokument beschreibt die empfohlene Struktur eines Git-Repositories für ein Fullstack-Projekt, das nach Scrum entwickelt wird.
+
+Das Repository soll neben dem eigentlichen Quellcode auch die für Entwicklung, Tests, Dokumentation und Deployment notwendigen Dateien enthalten.
+
+Der laufende Scrum-Prozess kann zusätzlich über GitHub/GitLab Issues, Projects, Milestones und Pull Requests abgebildet werden.
+
+2. Empfohlene Repository-Struktur
+MyGarden/
+│
+├── README.md
+├── .gitignore
+├── .gitattributes
+├── .editorconfig
+├── LICENSE
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── tests/
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
+│
+├── backend/
+│   ├── src/
+│   │   ├── MyGarden.Api/
+│   │   ├── MyGarden.Application/
+│   │   ├── MyGarden.Domain/
+│   │   └── MyGarden.Infrastructure/
+│   │
+│   ├── tests/
+│   │   ├── MyGarden.UnitTests/
+│   │   └── MyGarden.IntegrationTests/
+│   │
+│   ├── MyGarden.sln
+│   └── README.md
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── README.md
+│
+├── tests/
+│   ├── integration/
+│   └── e2e/
+│
+├── docs/
+│   ├── requirements/
+│   │   ├── requirements.md
+│   │   ├── user-stories.md
+│   │   └── use-cases.md
+│   │
+│   ├── architecture/
+│   │   ├── system-architecture.md
+│   │   ├── database-model.md
+│   │   └── api-design.md
+│   │
+│   └── scrum/
+│       ├── definition-of-done.md
+│       └── sprint-reports/
+│
+├── deployment/
+│   ├── docker/
+│   ├── docker-compose.yml
+│   └── README.md
+│
+├── .github/
+│   ├── workflows/
+│   │   ├── build.yml
+│   │   ├── test.yml
+│   │   └── deploy.yml
+│   │
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug.md
+│   │   └── user-story.md
+│   │
+│   └── pull_request_template.md
+│
+└── docker-compose.yml
+3. Grundlegende Dateien
+README.md
+
+Das README ist die zentrale Einstiegsseite des Projekts.
+
+Es sollte mindestens enthalten:
+
+Projektbeschreibung
+Ziel des Projekts
+verwendete Technologien
+Voraussetzungen
+Installation
+Konfiguration
+Start des Projekts
+Start der Tests
+Architekturüberblick
+Entwicklerinformationen
+
+Beispiel:
+
+# MyGarden
+
+MyGarden ist eine Fullstack-Anwendung zur Planung von Gärten.
+
+## Technologie
+
+Frontend:
+- Angular
+
+Backend:
+- C#
+- ASP.NET Core
+
+Datenbank:
+- PostgreSQL
+
+Weitere Technologien:
+- Konva.js
+- Docker
+
+## Installation
+
+...
+
+## Start
+
+...
+
+## Tests
+
+...
+4. .gitignore
+
+Die .gitignore verhindert, dass Dateien ins Repository gelangen, die nicht versioniert werden sollen.
+
+Typische Beispiele:
+
+node_modules/
+dist/
+.angular/
+
+bin/
+obj/
+
+.vscode/
+.idea/
+
+*.user
+*.suo
+
+.env
+*.log
+
+coverage/
+
+Passwörter, API-Keys und andere Zugangsdaten dürfen niemals ins Repository eingecheckt werden.
+
+5. .gitattributes
+
+.gitattributes kann verwendet werden, um das Verhalten von Git bei bestimmten Dateien festzulegen.
+
+Beispielsweise:
+
+* text=auto
+
+Dadurch können Probleme mit unterschiedlichen Zeilenenden zwischen Windows und Linux reduziert werden.
+
+6. .editorconfig
+
+.editorconfig sorgt für einheitliche Editor-Einstellungen im Team.
+
+Beispiel:
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = spaces
+indent_size = 4
+7. LICENSE
+
+Die LICENSE-Datei definiert die Lizenz des Projekts.
+
+Bei einem Schul- oder Ausbildungsprojekt kann abhängig von den Anforderungen beispielsweise eine Open-Source-Lizenz verwendet oder auf eine eigene Projektlizenz verzichtet werden.
+
+8. CHANGELOG.md
+
+Im Changelog werden relevante Änderungen zwischen Versionen dokumentiert.
+
+Beispiel:
+
+# Changelog
+
+## 1.0.0
+
+- Grundstücke können angelegt werden
+- Rasenflächen können gezeichnet werden
+- Pflanzen können platziert werden
+- Daten können gespeichert werden
+
+## 0.5.0
+
+- Erste Datenbankanbindung
+- Erste REST API
+9. CONTRIBUTING.md
+
+Bei mehreren Entwicklern können hier Regeln für die Zusammenarbeit dokumentiert werden.
+
+Beispielsweise:
+
+Branch-Namenskonventionen
+Commit-Regeln
+Pull Requests
+Code Reviews
+Coding Standards
+Testanforderungen
+10. Frontend
+
+Bei einem Angular-Frontend:
+
+frontend/
+├── src/
+├── public/
+├── tests/
+├── angular.json
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
+
+Das Frontend enthält unter anderem:
+
+Angular Components
+Services
+Models
+Routing
+Forms
+Styles
+API-Anbindung
+Unit Tests
+
+Nicht ins Repository gehören beispielsweise:
+
+node_modules/
+dist/
+.angular/
+.env
+11. Backend
+
+Bei einem C# / ASP.NET-Core-Backend kann die Struktur beispielsweise so aussehen:
+
+backend/
+├── src/
+│   ├── MyGarden.Api/
+│   ├── MyGarden.Application/
+│   ├── MyGarden.Domain/
+│   └── MyGarden.Infrastructure/
+│
+├── tests/
+│   ├── MyGarden.UnitTests/
+│   └── MyGarden.IntegrationTests/
+│
+├── MyGarden.sln
+└── README.md
+
+Eine mögliche Schichtenarchitektur:
+
+Domain
+   ↓
+Application
+   ↓
+Infrastructure
+   ↓
+API
+Domain
+
+Enthält die fachlichen Modelle und Regeln.
+
+Beispielsweise:
+
+Garden
+Property
+Plant
+GardenObject
+Area
+Application
+
+Enthält die Anwendungslogik und Use Cases.
+
+Infrastructure
+
+Enthält beispielsweise:
+
+PostgreSQL-Zugriff
+Entity Framework
+externe Dienste
+Repository-Implementierungen
+API
+
+Enthält:
+
+Controller
+HTTP-Endpunkte
+Request/Response-Modelle
+API-Konfiguration
+12. Datenbank
+
+Für PostgreSQL sollte die Datenbankstruktur versioniert werden.
+
+database/
+├── migrations/
+│   ├── 001_initial.sql
+│   ├── 002_add_plants.sql
+│   └── 003_add_areas.sql
+│
+├── seeds/
+│   └── development-data.sql
+│
+└── README.md
+Migrations
+
+Migrations beschreiben Änderungen am Datenbankschema.
+
+Beispielsweise:
+
+001_initial.sql
+002_add_plants.sql
+003_add_garden_objects.sql
+
+Dadurch kann eine andere Entwicklungsumgebung auf denselben Datenbankstand gebracht werden.
+
+Seeds
+
+Seeds können Test- oder Entwicklungsdaten enthalten.
+
+Nicht gespeichert werden sollten:
+
+production-database.sql
+production.dump
+real-user-data.sql
+13. API-Dokumentation
+
+Die REST API sollte dokumentiert werden.
+
+Beispiel:
+
+GET    /api/gardens
+POST   /api/gardens
+GET    /api/gardens/{id}
+PUT    /api/gardens/{id}
+DELETE /api/gardens/{id}
+
+Die Dokumentation sollte mindestens enthalten:
+
+Endpoint
+HTTP-Methode
+Parameter
+Request
+Response
+Fehlercodes
+Datenmodelle
+Authentifizierung
+
+Für ASP.NET Core bietet sich OpenAPI / Swagger an.
+
+14. Architektur-Dokumentation
+
+Die Architektur sollte in docs/architecture/ dokumentiert werden.
+
+docs/
+└── architecture/
+    ├── system-architecture.md
+    ├── database-model.md
+    └── api-design.md
+
+Beispiel für die Systemarchitektur:
+
+┌──────────────┐
+│   Browser    │
+└──────┬───────┘
+       │
+       │ HTTP / REST
+       ▼
+┌──────────────┐
+│   Angular    │
+│  Frontend    │
+└──────┬───────┘
+       │
+       │ REST API
+       ▼
+┌──────────────┐
+│ ASP.NET Core │
+│     API      │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│ PostgreSQL   │
+└──────────────┘
+
+Zusätzlich können dort abgelegt werden:
+
+UML-Diagramme
+ER-Diagramme
+Klassendiagramme
+Sequenzdiagramme
+Architekturentscheidungen
+15. Requirements
+
+Anforderungen werden beispielsweise unter
+
+docs/requirements/
+
+gespeichert.
+
+Mögliche Dateien:
+
+requirements.md
+user-stories.md
+use-cases.md
+
+Beispiel:
+
+# Requirements
+
+Das System soll:
+
+1. Grundstücke anlegen können.
+2. Grundstücksflächen darstellen können.
+3. Gartenflächen zeichnen können.
+4. Pflanzen platzieren können.
+5. Flächen berechnen können.
+6. Gartenpläne speichern können.
+16. User Stories
+
+User Stories können beispielsweise so aufgebaut werden:
+
+## US-005 – Pflanzen hinzufügen
+
+Als Gartenplaner
+möchte ich Pflanzen auf meinem Grundstück platzieren,
+damit ich meinen Garten planen kann.
+
+### Akzeptanzkriterien
+
+- [ ] Pflanze kann ausgewählt werden
+- [ ] Pflanze kann platziert werden
+- [ ] Pflanze kann verschoben werden
+- [ ] Pflanze kann gelöscht werden
+- [ ] Position wird gespeichert
+17. Tests
+
+Ein Fullstack-Projekt sollte verschiedene Testarten unterscheiden.
+
+tests/
+├── unit/
+├── integration/
+└── e2e/
+Unit Tests
+
+Testen einzelne Funktionen oder Klassen.
+
+Beispiele:
+
+GardenServiceTests
+AreaCalculatorTests
+PlantServiceTests
+Integration Tests
+
+Testen das Zusammenspiel mehrerer Komponenten.
+
+Beispielsweise:
+
+API
+ ↓
+Application
+ ↓
+Database
+End-to-End Tests
+
+Testen einen vollständigen Benutzerablauf.
+
+Beispiel:
+
+Benutzer öffnet MyGarden
+        ↓
+erstellt Grundstück
+        ↓
+zeichnet Rasenfläche
+        ↓
+fügt Pflanze hinzu
+        ↓
+speichert Garten
+        ↓
+öffnet Garten erneut
+        ↓
+Daten sind vorhanden
+18. Docker und Deployment
+
+Eine reproduzierbare Entwicklungsumgebung kann mit Docker bereitgestellt werden.
+
+deployment/
+├── docker/
+│   ├── frontend.Dockerfile
+│   └── backend.Dockerfile
+│
+├── docker-compose.yml
+└── README.md
+
+Alternativ kann sich die zentrale Datei im Root befinden:
+
+docker-compose.yml
+
+Beispielsweise:
+
+Angular
+   │
+   ▼
+ASP.NET Core
+   │
+   ▼
+PostgreSQL
+
+Ziel:
+
+docker compose up
+
+sollte möglichst die komplette Entwicklungsumgebung starten können.
+
+19. CI/CD
+
+Für GitHub kann GitHub Actions verwendet werden.
+
+.github/
+└── workflows/
+    ├── build.yml
+    ├── test.yml
+    └── deploy.yml
+
+Ein möglicher Ablauf:
+
+git push
+   │
+   ▼
+Build
+   │
+   ▼
+Unit Tests
+   │
+   ▼
+Integration Tests
+   │
+   ▼
+Docker Build
+   │
+   ▼
+Deployment
+
+Damit wird sichergestellt, dass Änderungen nicht nur lokal funktionieren.
+
+20. Scrum
+
+Bei einem Scrum-Projekt muss zwischen dem Produkt-Repository und dem Scrum-Management unterschieden werden.
+
+Nicht jedes Scrum-Artefakt muss zwingend als Datei im Git-Repository gespeichert werden.
+
+Ein Teil kann über GitHub/GitLab verwaltet werden:
+
+GitHub / GitLab
+│
+├── Issues
+├── Projects
+├── Milestones
+├── Pull Requests
+└── Repository
+21. Product Backlog
+
+Das Product Backlog enthält alle bekannten Anforderungen und User Stories.
+
+Beispiel:
+
+US-001 Grundstück anlegen
+US-002 Grundstück bearbeiten
+US-003 Rasenfläche zeichnen
+US-004 Weg zeichnen
+US-005 Pflanzen hinzufügen
+US-006 Fläche berechnen
+US-007 Garten speichern
+
+Das Product Backlog kann beispielsweise in GitHub Projects, GitLab oder Jira verwaltet werden.
+
+22. Sprint Backlog
+
+Das Sprint Backlog enthält die für den aktuellen Sprint ausgewählten Aufgaben.
+
+Beispiel:
+
+Sprint 03
+
+US-003 Rasenfläche zeichnen
+US-004 Weg zeichnen
+US-006 Fläche berechnen
+
+Zu einer User Story können Tasks gehören:
+
+US-003
+│
+├── Frontend-Komponente erstellen
+├── Konva-Fläche implementieren
+├── Zeichenfunktion implementieren
+├── API-Endpunkt erstellen
+├── Datenbankmodell erstellen
+└── Tests erstellen
+23. Definition of Done
+
+Die Definition of Done beschreibt, wann eine Aufgabe bzw. User Story als abgeschlossen gilt.
+
+Beispiel:
+
+# Definition of Done
+
+Eine User Story gilt als Done, wenn:
+
+- [ ] Code implementiert
+- [ ] Code Review durchgeführt
+- [ ] Unit Tests vorhanden
+- [ ] Integration Tests vorhanden, sofern erforderlich
+- [ ] Tests erfolgreich
+- [ ] Dokumentation aktualisiert
+- [ ] Akzeptanzkriterien erfüllt
+- [ ] Keine bekannten kritischen Fehler vorhanden
+- [ ] Änderungen in den vorgesehenen Branch integriert
+24. Sprint-Dokumentation
+
+Zusätzliche Sprint-Dokumentation kann unter
+
+docs/scrum/sprint-reports/
+
+gespeichert werden.
+
+Beispiel:
+
+sprint-01.md
+sprint-02.md
+sprint-03.md
+
+Ein Sprint Report kann beispielsweise enthalten:
+
+# Sprint 03
+
+## Sprint Goal
+
+Benutzer sollen erste Gartenflächen zeichnen können.
+
+## Implementiert
+
+- Grundstück zeichnen
+- Rasenfläche zeichnen
+- Flächenberechnung
+
+## Nicht abgeschlossen
+
+- Weg zeichnen
+
+## Probleme
+
+- Polygonberechnung musste angepasst werden
+
+## Ergebnis
+
+Sprint Goal teilweise erreicht.
+25. Git Branches
+
+Ein mögliches Branching-Modell:
+
+main
+ │
+ └── develop
+       │
+       ├── feature/US-001-garden
+       ├── feature/US-002-lawn
+       ├── feature/US-003-plants
+       └── feature/US-004-area-calculation
+
+Beispiel:
+
+feature/US-005-plants
+
+Nach Fertigstellung:
+
+feature/US-005-plants
+        │
+        ▼
+Pull Request
+        │
+        ▼
+develop
+        │
+        ▼
+main
+
+Branch-Namen sollten eindeutig und nachvollziehbar sein.
+
+26. Pull Requests
+
+Ein Pull Request sollte mindestens enthalten:
+
+Was wurde geändert?
+Welche User Story wird umgesetzt?
+Welche Tests wurden durchgeführt?
+Gibt es bekannte Probleme?
+Wurde die Dokumentation aktualisiert?
+
+Beispiel:
+
+## User Story
+
+US-005 – Pflanzen hinzufügen
+
+## Änderungen
+
+- Pflanzenmodell erstellt
+- PlantService implementiert
+- Angular PlantComponent erstellt
+- REST API erweitert
+
+## Tests
+
+- Unit Tests
+- Integration Test
+
+## Status
+
+Alle Tests erfolgreich.
+27. Issues
+
+Issues können verwendet werden für:
+
+User Stories
+Bugs
+technische Aufgaben
+Verbesserungsvorschläge
+Dokumentationsaufgaben
+
+Beispiel:
+
+Issue #24
+
+US-005 – Pflanzen hinzufügen
+
+Story Points: 5
+
+Acceptance Criteria:
+
+☐ Pflanze auswählen
+☐ Pflanze platzieren
+☐ Pflanze verschieben
+☐ Pflanze löschen
+☐ Position speichern
+28. Issue Templates
+
+GitHub kann standardisierte Issue Templates verwenden:
+
+.github/
+└── ISSUE_TEMPLATE/
+    ├── bug.md
+    └── user-story.md
+
+Beispiel für einen Bug:
+
+# Bug
+
+## Beschreibung
+
+Was funktioniert nicht?
+
+## Erwartetes Verhalten
+
+Was sollte passieren?
+
+## Tatsächliches Verhalten
+
+Was passiert tatsächlich?
+
+## Schritte zur Reproduktion
+
+1.
+2.
+3.
+
+## Umgebung
+
+- Browser:
+- Betriebssystem:
+- Version:
+29. Was NICHT ins Repository gehört
+Zugangsdaten
+.env
+passwords.txt
+api-keys.txt
+private.key
+certificate.pfx
+Produktivdaten
+production.sql
+production.dump
+customer-data.csv
+Build-Dateien
+node_modules/
+dist/
+bin/
+obj/
+coverage/
+Lokale IDE-Dateien
+
+Je nach Entwicklungsumgebung:
+
+.vscode/
+.idea/
+*.user
+*.suo
+Große Binärdateien
+
+Beispielsweise:
+
+backup.zip
+VM.vmdk
+database.bak
+
+Für große Binärdateien sollte gegebenenfalls Git LFS oder ein separates Storage-System verwendet werden.
+
+30. Secrets
+
+Secrets gehören niemals direkt in den Source Code.
+
+Falsch:
+
+string password = "MeinPasswort123";
+
+oder:
+
+DATABASE_PASSWORD=MeinPasswort123
+
+im Repository.
+
+Stattdessen:
+
+Environment Variables
+        ↓
+Application Configuration
+        ↓
+Application
+
+Eine lokale .env-Datei kann beispielsweise verwendet werden und wird über .gitignore ausgeschlossen.
+
+Für produktive Systeme sollten geeignete Secret-Management-Systeme verwendet werden.
+
+31. Was gehört wohin?
+Inhalt	Repository	GitHub/GitLab
+Source Code	✓	
+
+README	✓	
+
+.gitignore	✓	
+
+Architektur	✓	
+
+API-Dokumentation	✓	
+
+Datenbank-Migrations	✓	
+
+Unit Tests	✓	
+
+Integration Tests	✓	
+
+E2E Tests	✓	
+
+Docker-Konfiguration	✓	
+
+CI/CD-Konfiguration	✓	
+
+Product Backlog	möglich	✓
+Sprint Backlog	möglich	✓
+User Stories	möglich	✓
+Tasks	
+	✓
+Bugs	
+	✓
+Pull Requests	
+	✓
+Code Reviews	
+	✓
+Kanban/Scrum Board	
+	✓
+Milestones	
+	✓
+Secrets	NEIN	NEIN
+Produktionsdaten	NEIN	NEIN
+32. Minimal notwendige Struktur
+
+Für ein kleineres Schul-/HTL-Projekt muss nicht sofort die komplette Struktur umgesetzt werden.
+
+Eine sinnvolle Minimalversion wäre:
+
+MyGarden/
+│
+├── README.md
+├── .gitignore
+│
+├── frontend/
+│
+├── backend/
+│
+├── database/
+│   └── migrations/
+│
+├── tests/
+│
+├── docs/
+│   ├── requirements/
+│   ├── architecture/
+│   └── scrum/
+│
+└── .github/
+    └── workflows/
+
+Damit sind die wichtigsten Bereiche abgedeckt.
+
+33. Zielbild für ein vollständiges Fullstack-Scrum-Projekt
+
+Am Ende sollte das Projekt folgende Bereiche abdecken:
+
+                     MyGarden
+                         │
+        ┌────────────────┼────────────────┐
+        │                │                │
+        ▼                ▼                ▼
+     Frontend         Backend          Database
+     Angular          C#/.NET         PostgreSQL
+        │                │                │
+        └────────────────┼────────────────┘
+                         │
+                         ▼
+                       Tests
+                         │
+                         ▼
+                    CI / CD
+                         │
+                         ▼
+                    Deployment
+
+
+        ┌─────────────────────────────────┐
+        │          Dokumentation          │
+        │                                 │
+        │ Requirements                    │
+        │ User Stories                    │
+        │ Architektur                     │
+        │ API                             │
+        │ Datenbank                       │
+        │ Definition of Done              │
+        └─────────────────────────────────┘
+
+
+        ┌─────────────────────────────────┐
+        │             Scrum               │
+        │                                 │
+        │ Product Backlog                 │
+        │ Sprint Backlog                  │
+        │ Issues                          │
+        │ Tasks                           │
+        │ Pull Requests                   │
+        │ Sprint Reviews                  │
+        │ Retrospectives                  │
+        └─────────────────────────────────┘
+34. Grundprinzip
+
+Ein gutes Fullstack-Git-Projekt sollte reproduzierbar sein.
+
+Ein neuer Entwickler sollte das Repository klonen können:
+
+git clone <repository>
+
+anschließend die notwendigen Abhängigkeiten installieren bzw. Docker starten:
+
+docker compose up
+
+und danach das Projekt ausführen und testen können.
+
+Das Repository sollte deshalb möglichst alle Informationen enthalten, die notwendig sind, um den aktuellen Entwicklungsstand des Projekts nachvollziehen und reproduzieren zu können.
+
+Nicht Bestandteil des Repositories sind hingegen geheime Zugangsdaten, echte Produktionsdaten und lokale bzw. automatisch generierte Dateien.

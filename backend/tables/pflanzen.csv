@@ -1,0 +1,188 @@
+lateinischername;pflanzentyp;deutschername;wuchshöhe;wuchsbreite;blütenfarbe;blütezeit;immergrün;standort;boden;preis;heimat;insektenfreundlich
+Acer palmatum;laubgehölz;Fächer-Ahorn;4.0;3.5;rot;mai;nein;halbschatten;frisch;39.90;asien;ja
+Acer platanoides;laubgehölz;Spitz-Ahorn;20.0;12.0;gelb;april;nein;sonnig;frisch;29.90;mitteleuropa;ja
+Acer campestre;laubgehölz;Feld-Ahorn;12.0;8.0;gelb;mai;nein;sonnig;frisch;19.90;mitteleuropa;ja
+Acer negundo;laubgehölz;Eschen-Ahorn;12.0;8.0;gelb;märz;nein;sonnig;frisch;24.90;nordamerika;nein
+Betula pendula;laubgehölz;Hänge-Birke;20.0;10.0;gelb;april;nein;sonnig;trocken;22.90;mitteleuropa;nein
+Betula utilis;laubgehölz;Himalaya-Birke;12.0;6.0;gelb;april;nein;sonnig;frisch;45.00;asien;nein
+Carpinus betulus;laubgehölz;Hainbuche;15.0;8.0;gelb;mai;nein;halbschatten;frisch;18.90;mitteleuropa;nein
+Fagus sylvatica;laubgehölz;Rotbuche;25.0;15.0;gelb;mai;nein;halbschatten;frisch;24.90;mitteleuropa;nein
+Quercus robur;laubgehölz;Stiel-Eiche;25.0;15.0;gelb;mai;nein;sonnig;frisch;26.90;mitteleuropa;nein
+Quercus palustris;laubgehölz;Sumpf-Eiche;20.0;12.0;gelb;mai;nein;sonnig;feucht;34.90;nordamerika;nein
+Tilia cordata;laubgehölz;Winter-Linde;20.0;12.0;gelb;juli;nein;sonnig;frisch;29.90;mitteleuropa;ja
+Tilia platyphyllos;laubgehölz;Sommer-Linde;25.0;15.0;gelb;juni;nein;sonnig;frisch;29.90;mitteleuropa;ja
+Sorbus aucuparia;laubgehölz;Vogelbeere;10.0;6.0;weiß;mai;nein;sonnig;frisch;21.90;mitteleuropa;ja
+Sorbus aria;laubgehölz;Echte Mehlbeere;10.0;6.0;weiß;mai;nein;sonnig;trocken;25.90;mitteleuropa;ja
+Prunus serrulata;laubgehölz;Japanische Blütenkirsche;7.0;5.0;rosa;april;nein;sonnig;frisch;39.90;asien;nein
+Prunus avium;laubgehölz;Vogel-Kirsche;15.0;8.0;weiß;april;nein;sonnig;frisch;24.90;mitteleuropa;ja
+Prunus padus;laubgehölz;Gewöhnliche Traubenkirsche;10.0;6.0;weiß;mai;nein;halbschatten;feucht;19.90;mitteleuropa;ja
+Malus sylvestris;laubgehölz;Wildapfel;8.0;6.0;weiß;mai;nein;sonnig;frisch;22.90;mitteleuropa;ja
+Malus;laubgehölz;Zierapfel-Arten;5.0;4.0;rosa;mai;nein;sonnig;frisch;28.90;asien;ja
+Magnolia soulangeana;laubgehölz;Tulpen-Magnolie;5.0;4.0;rosa;april;nein;sonnig;frisch;44.90;asien;nein
+Magnolia stellata;laubgehölz;Stern-Magnolie;2.5;2.5;weiß;märz;nein;sonnig;frisch;34.90;asien;nein
+Amelanchier lamarckii;laubgehölz;Kupfer-Felsenbirne;5.0;4.0;weiß;april;nein;sonnig;frisch;29.90;nordamerika;ja
+Crataegus laevigata;laubgehölz;Zweigriffeliger Weißdorn;5.0;4.0;weiß;mai;nein;sonnig;frisch;18.90;mitteleuropa;ja
+Liquidambar styraciflua;laubgehölz;Amerikanischer Amberbaum;15.0;8.0;gelb;mai;nein;sonnig;frisch;49.90;nordamerika;nein
+Ginkgo biloba;laubgehölz;Ginkgo;15.0;8.0;gelb;april;nein;sonnig;frisch;39.90;asien;nein
+Catalpa bignonioides;laubgehölz;Gewöhnlicher Trompetenbaum;10.0;8.0;weiß;juni;nein;sonnig;frisch;45.00;nordamerika;ja
+Robinia pseudoacacia;laubgehölz;Gewöhnliche Robinie;15.0;8.0;weiß;mai;nein;sonnig;trocken;24.90;nordamerika;ja
+Salix babylonica;laubgehölz;Echte Trauerweide;15.0;12.0;gelb;april;nein;sonnig;feucht;26.90;asien;ja
+Salix caprea;laubgehölz;Sal-Weide;6.0;4.0;gelb;märz;nein;sonnig;frisch;16.90;mitteleuropa;ja
+Albizia julibrissin;laubgehölz;Seidenbaum;6.0;5.0;rosa;juli;nein;sonnig;trocken;39.90;asien;ja
+Taxus baccata;nadelgehölz;Europäische Eibe;5.0;3.0;gelb;märz;ja;schatten;frisch;24.50;mitteleuropa;nein
+Taxus media;nadelgehölz;Becher-Eibe;3.0;2.0;gelb;märz;ja;halbschatten;frisch;22.90;nordamerika;nein
+Picea abies;nadelgehölz;Gemeine Fichte;25.0;8.0;rot;mai;ja;sonnig;frisch;19.90;mitteleuropa;nein
+Picea pungens;nadelgehölz;Stech-Fichte;15.0;6.0;rot;mai;ja;sonnig;frisch;29.90;nordamerika;nein
+Picea omorika;nadelgehölz;Serbische Fichte;15.0;4.0;rot;mai;ja;sonnig;frisch;27.90;osteuropa;nein
+Picea glauca;nadelgehölz;Weiß-Fichte;2.5;1.2;rot;mai;ja;sonnig;frisch;19.90;nordamerika;nein
+Pinus sylvestris;nadelgehölz;Wald-Kiefer;20.0;8.0;gelb;mai;ja;sonnig;trocken;24.90;mitteleuropa;nein
+Pinus mugo;nadelgehölz;Berg-Kiefer;1.5;2.0;gelb;mai;ja;sonnig;trocken;16.90;mitteleuropa;nein
+Pinus nigra;nadelgehölz;Schwarz-Kiefer;20.0;10.0;gelb;mai;ja;sonnig;trocken;26.90;südeuropa;nein
+Pinus strobus;nadelgehölz;Weymouth-Kiefer;20.0;10.0;gelb;mai;ja;sonnig;frisch;28.90;nordamerika;nein
+Pinus cembra;nadelgehölz;Zirbel-Kiefer;12.0;5.0;rot;juni;ja;sonnig;frisch;39.90;mitteleuropa;nein
+Abies nordmanniana;nadelgehölz;Nordmann-Tanne;20.0;7.0;gelb;mai;ja;sonnig;frisch;29.90;osteuropa;nein
+Abies koreana;nadelgehölz;Korea-Tanne;6.0;3.0;lila;mai;ja;sonnig;frisch;34.90;asien;nein
+Abies concolor;nadelgehölz;Kolorado-Tanne;20.0;7.0;rot;mai;ja;sonnig;frisch;32.90;nordamerika;nein
+Larix decidua;nadelgehölz;Europäische Lärche;25.0;10.0;rot;april;nein;sonnig;frisch;21.90;mitteleuropa;nein
+Larix kaempferi;nadelgehölz;Japanische Lärche;20.0;10.0;rot;april;nein;sonnig;frisch;23.90;asien;nein
+Thuja occidentalis;nadelgehölz;Abendländischer Lebensbaum;10.0;3.0;gelb;april;ja;sonnig;frisch;14.90;nordamerika;nein
+Thuja plicata;nadelgehölz;Riesen-Lebensbaum;20.0;6.0;gelb;april;ja;halbschatten;frisch;17.90;nordamerika;nein
+Chamaecyparis lawsoniana;nadelgehölz;Lawsons Scheinzypresse;15.0;4.0;rot;april;ja;sonnig;frisch;18.90;nordamerika;nein
+Chamaecyparis obtusa;nadelgehölz;Hinoki-Scheinzypresse;3.0;2.0;gelb;april;ja;halbschatten;frisch;24.90;asien;nein
+Chamaecyparis pisifera;nadelgehölz;Sawara-Scheinzypresse;5.0;3.0;gelb;april;ja;sonnig;frisch;21.90;asien;nein
+Juniperus communis;nadelgehölz;Gemeiner Wacholder;4.0;1.5;gelb;mai;ja;sonnig;trocken;15.90;mitteleuropa;nein
+Juniperus sabina;nadelgehölz;Sadebaum;1.0;2.5;gelb;april;ja;sonnig;trocken;14.90;südeuropa;nein
+Juniperus squamata;nadelgehölz;Schuppen-Wacholder;0.6;1.5;gelb;mai;ja;sonnig;trocken;12.90;asien;nein
+Juniperus horizontalis;nadelgehölz;Kriech-Wacholder;0.3;2.0;gelb;mai;ja;sonnig;trocken;11.90;nordamerika;nein
+Pseudotsuga menziesii;nadelgehölz;Gewöhnliche Douglasie;25.0;8.0;rot;mai;ja;sonnig;frisch;24.90;nordamerika;nein
+Tsuga canadensis;nadelgehölz;Kanadische Hemlocktanne;15.0;6.0;gelb;mai;ja;halbschatten;feucht;27.90;nordamerika;nein
+Cedrus atlantica;nadelgehölz;Atlas-Zeder;20.0;10.0;gelb;september;ja;sonnig;trocken;49.90;afrika;nein
+Cedrus deodara;nadelgehölz;Himalaya-Zeder;20.0;10.0;gelb;september;ja;sonnig;frisch;49.90;asien;nein
+Sequoiadendron giganteum;nadelgehölz;Riesenmammutbaum;30.0;10.0;gelb;april;ja;sonnig;frisch;59.00;nordamerika;nein
+Hydrangea macrophylla;sträucher;Bauern-Hortensie;1.5;1.5;rosa;juli;nein;halbschatten;feucht;16.90;asien;nein
+Hydrangea paniculata;sträucher;Rispen-Hortensie;2.0;1.8;weiß;august;nein;sonnig;frisch;18.90;asien;ja
+Hydrangea arborescens;sträucher;Schneeball-Hortensie;1.5;1.5;weiß;juli;nein;halbschatten;frisch;17.90;nordamerika;nein
+Buddleja davidii;sträucher;Schmetterlingsflieder;2.5;2.0;lila;juli;nein;sonnig;trocken;14.90;asien;ja
+Syringa vulgaris;sträucher;Gewöhnlicher Flieder;4.0;3.0;lila;mai;nein;sonnig;frisch;19.90;osteuropa;ja
+Forsythia intermedia;sträucher;Forsythie;2.5;2.0;gelb;märz;nein;sonnig;frisch;14.90;asien;nein
+Hibiscus syriacus;sträucher;Garten-Eibisch;2.0;1.5;lila;august;nein;sonnig;frisch;18.90;asien;ja
+Weigela florida;sträucher;Liebliche Weigelie;2.0;2.0;rosa;mai;nein;sonnig;frisch;15.90;asien;ja
+Philadelphus coronarius;sträucher;Falscher Jasmin;3.0;2.5;weiß;juni;nein;sonnig;frisch;16.90;südeuropa;ja
+Viburnum opulus;sträucher;Gewöhnlicher Schneeball;3.0;2.5;weiß;mai;nein;halbschatten;feucht;15.90;mitteleuropa;ja
+Viburnum tinus;sträucher;Mittelmeer-Schneeball;2.0;1.5;weiß;februar;ja;sonnig;frisch;21.90;südeuropa;ja
+Viburnum bodnantense;sträucher;Winterschneeball;2.5;2.0;rosa;februar;nein;sonnig;frisch;22.90;asien;ja
+Cornus mas;sträucher;Kornelkirsche;4.0;3.0;gelb;märz;nein;sonnig;frisch;18.90;mitteleuropa;ja
+Cornus sanguinea;sträucher;Roter Hartriegel;3.0;2.5;weiß;mai;nein;sonnig;frisch;12.90;mitteleuropa;ja
+Cornus alba;sträucher;Tatarischer Hartriegel;2.5;2.5;weiß;mai;nein;sonnig;feucht;13.90;asien;ja
+Sambucus nigra;sträucher;Schwarzer Holunder;5.0;4.0;weiß;juni;nein;sonnig;frisch;14.90;mitteleuropa;ja
+Corylus avellana;sträucher;Gewöhnliche Hasel;5.0;4.0;gelb;februar;nein;sonnig;frisch;15.90;mitteleuropa;ja
+Spiraea japonica;sträucher;Japanischer Spierstrauch;0.8;0.8;rosa;juli;nein;sonnig;frisch;9.90;asien;ja
+Spiraea vanhouttei;sträucher;Prachtspiere;2.0;2.0;weiß;mai;nein;sonnig;frisch;13.90;asien;ja
+Potentilla fruticosa;sträucher;Fingerstrauch;1.0;1.0;gelb;juni;nein;sonnig;trocken;9.90;nordeuropa;ja
+Deutzia scabra;sträucher;Raue Deutzie;2.5;2.0;weiß;juni;nein;sonnig;frisch;14.90;asien;ja
+Kerria japonica;sträucher;Japanisches Kerrienröschen;1.8;1.5;gelb;mai;nein;halbschatten;frisch;13.90;asien;nein
+Kolkwitzia amabilis;sträucher;Kolkwitzie;2.5;2.5;rosa;mai;nein;sonnig;frisch;16.90;asien;ja
+Caryopteris clandonensis;sträucher;Bartblume;0.8;0.8;blau;august;nein;sonnig;trocken;11.90;asien;ja
+Perovskia atriplicifolia;sträucher;Blauraute;1.0;0.8;blau;august;nein;sonnig;trocken;10.90;asien;ja
+Hamamelis intermedia;sträucher;Zaubernuss;3.0;3.0;gelb;februar;nein;halbschatten;frisch;34.90;asien;ja
+Chaenomeles japonica;sträucher;Japanische Zierquitte;1.0;1.5;rot;april;nein;sonnig;frisch;14.90;asien;ja
+Ribes sanguineum;sträucher;Blut-Johannisbeere;2.0;1.5;rosa;april;nein;sonnig;frisch;13.90;nordamerika;ja
+Berberis thunbergii;sträucher;Thunbergs Berberitze;1.2;1.2;gelb;mai;nein;sonnig;trocken;11.90;asien;ja
+Cotinus coggygria;sträucher;Perückenstrauch;3.0;2.5;gelb;juni;nein;sonnig;trocken;19.90;südeuropa;ja
+Carpinus betulus;heckenpflanzen;Hainbuche;4.0;1.5;gelb;mai;nein;halbschatten;frisch;8.90;mitteleuropa;nein
+Fagus sylvatica;heckenpflanzen;Rotbuche;4.0;1.5;gelb;mai;nein;halbschatten;frisch;8.90;mitteleuropa;nein
+Ligustrum vulgare;heckenpflanzen;Gewöhnlicher Liguster;3.0;1.2;weiß;juni;nein;sonnig;frisch;7.90;mitteleuropa;ja
+Ligustrum ovalifolium;heckenpflanzen;Ovalblättriger Liguster;3.0;1.2;weiß;juli;ja;sonnig;frisch;8.90;asien;ja
+Taxus baccata;heckenpflanzen;Europäische Eibe;3.5;1.2;gelb;märz;ja;schatten;frisch;16.90;mitteleuropa;nein
+Carex elata;gräser;Steife Segge;0.8;0.6;gelb;mai;nein;sonnig;sumpfig;5.50;mitteleuropa;nein
+Hakonechloa macra;gräser;Japanisches Berggras;0.4;0.5;gelb;august;nein;halbschatten;frisch;6.90;asien;nein
+Deschampsia cespitosa;gräser;Rasen-Schmiele;1.0;0.6;gelb;juni;ja;halbschatten;feucht;4.50;mitteleuropa;nein
+Briza media;gräser;Gewöhnliches Zittergras;0.4;0.3;lila;juni;nein;sonnig;trocken;3.90;mitteleuropa;nein
+Helictotrichon sempervirens;gräser;Blaustrahlhafer;1.0;0.6;gelb;juni;ja;sonnig;trocken;6.50;südeuropa;nein
+Imperata cylindrica;gräser;Japanisches Blutgras;0.5;0.4;rot;august;nein;sonnig;frisch;5.90;asien;nein
+Luzula nivea;gräser;Schnee-Marbel;0.5;0.4;weiß;juni;ja;halbschatten;frisch;4.50;mitteleuropa;nein
+Luzula sylvatica;gräser;Wald-Marbel;0.4;0.5;gelb;mai;ja;schatten;frisch;4.50;mitteleuropa;nein
+Ophiopogon planiscapus;gräser;Schwarzer Schlangenbart;0.25;0.3;lila;juli;ja;halbschatten;frisch;7.90;asien;ja
+Liriope muscari;gräser;Lilientraube;0.4;0.4;lila;august;ja;halbschatten;frisch;6.90;asien;ja
+Lagurus ovatus;gräser;Samtgras;0.4;0.3;weiß;juli;nein;sonnig;trocken;3.50;südeuropa;nein
+Phalaris arundinacea;gräser;Rohr-Glanzgras;1.2;0.8;weiß;juni;nein;sonnig;feucht;4.90;mitteleuropa;nein
+Fargesia murielae;gräser;Schirmbambus;3.0;2.0;gelb;mai;ja;halbschatten;frisch;24.90;asien;nein
+Dryopteris filix-mas;farne;Gewöhnlicher Wurmfarn;0.8;0.6;weiß;juli;nein;schatten;feucht;5.90;mitteleuropa;nein
+Dryopteris erythrosora;farne;Rotschleierfarn;0.6;0.5;rot;juli;ja;schatten;frisch;6.90;asien;nein
+Dryopteris affinis;farne;Spreuschuppiger Wurmfarn;1.0;0.8;weiß;juli;ja;schatten;feucht;6.50;mitteleuropa;nein
+Dryopteris dilatata;farne;Breitblättriger Dornfarn;0.8;0.7;weiß;juli;nein;schatten;feucht;5.90;mitteleuropa;nein
+Athyrium filix-femina;farne;Wald-Frauenfarn;0.8;0.6;weiß;juli;nein;schatten;feucht;5.50;mitteleuropa;nein
+Athyrium niponicum;farne;Japanischer Regenbogenfarn;0.4;0.5;lila;juli;nein;halbschatten;frisch;7.50;asien;nein
+Matteuccia struthiopteris;farne;Straußenfarn;1.2;0.8;weiß;juli;nein;halbschatten;feucht;6.90;mitteleuropa;nein
+Asplenium scolopendrium;farne;Hirschzungenfarn;0.5;0.5;weiß;juli;ja;schatten;frisch;6.50;mitteleuropa;nein
+Asplenium trichomanes;farne;Braunstieliger Streifenfarn;0.2;0.2;weiß;juli;ja;halbschatten;trocken;5.50;mitteleuropa;nein
+Asplenium ruta-muraria;farne;Mauerraute;0.15;0.15;weiß;juli;ja;sonnig;trocken;5.50;mitteleuropa;nein
+Polystichum setiferum;farne;Grannen-Schildfarn;0.6;0.6;weiß;juli;ja;schatten;frisch;6.90;mitteleuropa;nein
+Polystichum aculeatum;farne;Gelappter Schildfarn;0.7;0.6;weiß;juli;ja;schatten;frisch;6.50;mitteleuropa;nein
+Polystichum polyblepharum;farne;Japanischer Glanz-Schildfarn;0.6;0.6;weiß;juli;ja;schatten;frisch;7.50;asien;nein
+Polystichum munitum;farne;Schwertfarn;0.9;0.8;weiß;juli;ja;schatten;frisch;7.90;nordamerika;nein
+Polypodium vulgare;farne;Gewöhnlicher Tüpfelfarn;0.3;0.4;weiß;juli;ja;schatten;frisch;5.90;mitteleuropa;nein
+Osmunda regalis;farne;Königsfarn;1.5;1.0;weiß;juni;nein;halbschatten;sumpfig;9.90;mitteleuropa;nein
+Adiantum pedatum;farne;Pfauenradfarn;0.4;0.4;weiß;juli;nein;schatten;feucht;7.90;nordamerika;nein
+Adiantum venustum;farne;Himalaya-Frauenhaarfarn;0.25;0.4;weiß;juli;ja;schatten;frisch;6.90;asien;nein
+Blechnum spicant;farne;Rippenfarn;0.4;0.4;weiß;juli;ja;schatten;feucht;6.50;mitteleuropa;nein
+Onoclea sensibilis;farne;Perlfarn;0.6;0.6;weiß;juli;nein;halbschatten;feucht;6.50;nordamerika;nein
+Cyrtomium falcatum;farne;Sichelfarn;0.5;0.5;weiß;juli;ja;halbschatten;frisch;7.90;asien;nein
+Cystopteris fragilis;farne;Zerbrechlicher Blasenfarn;0.3;0.3;weiß;juli;nein;schatten;feucht;5.50;mitteleuropa;nein
+Gymnocarpium dryopteris;farne;Eichenfarn;0.3;0.4;weiß;juli;nein;schatten;frisch;5.90;mitteleuropa;nein
+Phegopteris connectilis;farne;Buchenfarn;0.3;0.4;weiß;juli;nein;schatten;feucht;5.90;mitteleuropa;nein
+Thelypteris palustris;farne;Sumpffarn;0.6;0.6;weiß;juli;nein;halbschatten;sumpfig;6.50;mitteleuropa;nein
+Woodsia ilvensis;farne;Südlicher Wimperfarn;0.2;0.2;weiß;juli;nein;sonnig;trocken;6.50;nordeuropa;nein
+Pteridium aquilinum;farne;Adlerfarn;1.2;1.0;weiß;juli;nein;halbschatten;frisch;5.50;mitteleuropa;nein
+Dicksonia antarctica;farne;Tasmanischer Baumfarn;2.0;1.5;weiß;juli;ja;halbschatten;feucht;49.90;australien;nein
+Cheilanthes lanosa;farne;Wolliger Pelzfarn;0.25;0.3;weiß;juli;ja;sonnig;trocken;6.90;nordamerika;nein
+Woodwardia radicans;farne;Wurzelnder Kettenfarn;1.0;1.0;weiß;juli;ja;halbschatten;feucht;9.90;südeuropa;nein
+Vinca minor;bodendecker;Kleines Immergrün;0.15;0.5;blau;april;ja;schatten;frisch;3.50;mitteleuropa;ja
+Vinca major;bodendecker;Großes Immergrün;0.3;0.6;blau;april;ja;halbschatten;frisch;3.90;südeuropa;ja
+Pachysandra terminalis;bodendecker;Japanisches Dickmännchen;0.25;0.4;weiß;april;ja;schatten;frisch;3.50;asien;ja
+Waldsteinia ternata;bodendecker;Golderdbeere;0.15;0.4;gelb;april;ja;halbschatten;frisch;3.50;osteuropa;ja
+Geranium macrorrhizum;bodendecker;Balkan-Storchschnabel;0.3;0.5;rosa;mai;ja;halbschatten;trocken;3.90;osteuropa;ja
+Geranium cantabrigiense;bodendecker;Cambridge-Storchschnabel;0.2;0.4;rosa;mai;ja;sonnig;frisch;3.90;südeuropa;ja
+Ajuga reptans;bodendecker;Kriechender Günsel;0.15;0.4;blau;mai;ja;halbschatten;frisch;3.20;mitteleuropa;ja
+Lamium maculatum;bodendecker;Gefleckte Taubnessel;0.2;0.4;rosa;mai;ja;halbschatten;frisch;3.20;mitteleuropa;ja
+Lamiastrum galeobdolon;bodendecker;Goldnessel;0.3;0.5;gelb;mai;ja;schatten;frisch;3.20;mitteleuropa;ja
+Thymus serpyllum;bodendecker;Sand-Thymian;0.1;0.4;lila;juni;ja;sonnig;trocken;3.50;mitteleuropa;ja
+Thymus praecox;bodendecker;Polster-Thymian;0.05;0.3;rosa;juni;ja;sonnig;trocken;3.50;mitteleuropa;ja
+Sedum acre;bodendecker;Scharfer Mauerpfeffer;0.1;0.3;gelb;juni;ja;sonnig;trocken;2.90;mitteleuropa;ja
+Sedum spurium;bodendecker;Kaukasus-Fetthenne;0.15;0.4;rosa;juli;ja;sonnig;trocken;3.20;asien;ja
+Sedum album;bodendecker;Weiße Fetthenne;0.1;0.3;weiß;juni;ja;sonnig;trocken;2.90;mitteleuropa;ja
+Phlox subulata;bodendecker;Teppich-Flammenblume;0.15;0.4;rosa;april;ja;sonnig;trocken;3.50;nordamerika;ja
+Aubrieta deltoidea;bodendecker;Blaukissen;0.15;0.4;lila;april;ja;sonnig;trocken;3.20;südeuropa;ja
+Iberis sempervirens;bodendecker;Immergrüne Schleifenblume;0.25;0.4;weiß;april;ja;sonnig;trocken;3.90;südeuropa;ja
+Cotoneaster dammeri;bodendecker;Teppich-Zwergmispel;0.2;0.8;weiß;mai;ja;sonnig;frisch;5.90;asien;ja
+Euonymus fortunei;bodendecker;Kriechspindel;0.3;0.6;gelb;juni;ja;halbschatten;frisch;5.50;asien;ja
+Hedera helix;bodendecker;Gewöhnlicher Efeu;0.2;1.0;gelb;september;ja;schatten;frisch;3.90;mitteleuropa;ja
+Hypericum calycinum;bodendecker;Immergrünes Johanniskraut;0.3;0.5;gelb;juli;ja;halbschatten;frisch;4.50;osteuropa;ja
+Epimedium perralchicum;bodendecker;Elfenblume;0.3;0.4;gelb;april;ja;schatten;trocken;4.90;afrika;ja
+Tiarella cordifolia;bodendecker;Herzblättrige Schaumblüte;0.25;0.4;weiß;mai;ja;halbschatten;frisch;4.50;nordamerika;ja
+Asarum europaeum;bodendecker;Gewöhnliche Haselwurz;0.15;0.3;rot;april;ja;schatten;frisch;4.50;mitteleuropa;nein
+Convallaria majalis;bodendecker;Maiglöckchen;0.2;0.3;weiß;mai;nein;halbschatten;frisch;3.50;mitteleuropa;ja
+Lysimachia nummularia;bodendecker;Pfennigkraut;0.05;0.5;gelb;juni;ja;halbschatten;feucht;3.20;mitteleuropa;ja
+Sagina subulata;bodendecker;Sternmoos;0.05;0.3;weiß;juni;ja;sonnig;frisch;3.20;mitteleuropa;ja
+Acaena microphylla;bodendecker;Kupfer-Stachelnüsschen;0.1;0.4;rot;juni;ja;sonnig;trocken;3.50;australien;nein
+Cerastium tomentosum;bodendecker;Filziges Hornkraut;0.15;0.4;weiß;mai;ja;sonnig;trocken;3.20;südeuropa;ja
+Bergenia cordifolia;bodendecker;Herzblättrige Bergenie;0.4;0.5;rosa;april;ja;halbschatten;frisch;4.90;asien;ja
+Clematis vitalba;kletterpflanzen;Gewöhnliche Waldrebe;8.0;3.0;weiß;juli;nein;halbschatten;frisch;11.90;mitteleuropa;ja
+Clematis montana;kletterpflanzen;Berg-Waldrebe;6.0;3.0;rosa;mai;nein;sonnig;frisch;13.90;asien;ja
+Clematis tangutica;kletterpflanzen;Gold-Waldrebe;4.0;2.0;gelb;juli;nein;sonnig;trocken;13.90;asien;ja
+Clematis Großblumige Hybriden;kletterpflanzen;Garten-Clematis;3.0;1.5;lila;juni;nein;sonnig;frisch;14.90;asien;nein
+Hedera helix;kletterpflanzen;Gewöhnlicher Efeu;10.0;4.0;gelb;september;ja;schatten;frisch;6.90;mitteleuropa;ja
+Parthenocissus quinquefolia;kletterpflanzen;Selbstkletternde Jungfernrebe;10.0;4.0;gelb;juli;nein;sonnig;frisch;11.90;nordamerika;ja
+Parthenocissus tricuspidata;kletterpflanzen;Dreispitzige Jungfernrebe;12.0;5.0;gelb;juli;nein;sonnig;frisch;12.90;asien;ja
+Wisteria sinensis;kletterpflanzen;Chinesischer Blauregen;8.0;4.0;lila;mai;nein;sonnig;frisch;22.90;asien;ja
+Wisteria floribunda;kletterpflanzen;Japanischer Blauregen;8.0;4.0;lila;mai;nein;sonnig;frisch;24.90;asien;ja
+Lonicera periclymenum;kletterpflanzen;Wald-Geißblatt;4.0;2.0;gelb;juni;nein;halbschatten;frisch;11.90;mitteleuropa;ja
+Lonicera caprifolium;kletterpflanzen;Garten-Geißblatt;4.0;2.0;rosa;mai;nein;sonnig;frisch;11.90;südeuropa;ja
+Lonicera henryi;kletterpflanzen;Immergrünes Geißblatt;4.0;2.0;rot;juni;ja;halbschatten;frisch;12.90;asien;ja
+Hydrangea anomala;kletterpflanzen;Kletter-Hortensie;6.0;3.0;weiß;juni;nein;schatten;frisch;19.90;asien;ja
+Campsis radicans;kletterpflanzen;Amerikanische Trompetenblume;6.0;3.0;orange;juli;nein;sonnig;frisch;16.90;nordamerika;ja
+Passiflora caerulea;kletterpflanzen;Blaue Passionsblume;4.0;2.0;blau;juli;ja;sonnig;frisch;14.90;südamerika;ja
+Jasminum nudiflorum;kletterpflanzen;Winter-Jasmin;3.0;2.0;gelb;februar;nein;sonnig;frisch;12.90;asien;ja
+Jasminum officinale;kletterpflanzen;Echter Jasmin;4.0;2.0;weiß;juli;nein;sonnig;frisch;14.90;asien;ja
+Trachelospermum jasminoides;kletterpflanzen;Sternjasmin;4.0;2.0;weiß;juni;ja;sonnig;frisch;18.90;asien;ja
+Vitis vinifera;kletterpflanzen;Edle Weinrebe;5.0;3.0;gelb;juni;nein;sonnig;trocken;16.90;südeuropa;ja
