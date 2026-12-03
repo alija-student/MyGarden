@@ -1,0 +1,20 @@
+
+bezeichnung;typ;koernung_mm;farbe;dichte_t_m3;einheit;preis
+Fugensand gewaschen;sand;0-2;gelb;1.50;m3;35.00
+Pflastersand / Brechsand;sand;0-4;grau;1.60;m3;38.00
+Spielsand gewaschen;sand;0-2;weiß;1.50;m3;45.00
+Frostschutzschotter;schotter;0-32;grau;1.85;m3;32.00
+Grädermaterial / Mineralgemisch;schotter;0-16;grau;1.80;m3;34.00
+Drainageschotter gewaschen;schotter;16-32;grau;1.60;m3;39.00
+Rundkies / Flusskies;kies;16-32;mehrfärbig;1.65;m3;42.00
+Zierkies Carrara;kies;15-25;weiß;1.55;m3;185.00
+Edelsplitt Basalt;splitt;2-5;anthrazit;1.55;m3;58.00
+Pflastersplitt Kalkstein;splitt;2-5;grau;1.55;m3;44.00
+Ziersplitt Granit;splitt;8-16;grau;1.50;m3;69.00
+Gartenhumus gesiebt;humus;0-15;braun;1.20;m3;36.00
+Rasenerde / Oberboden;humus;0-10;braun;1.25;m3;42.00
+Stauden- und Pflanzsubstrat;substrat;0-15;braun;0.95;m3;68.00
+Moorbeeterde / Rhododendronsubstrat;substrat;0-15;braun;0.85;m3;79.00
+Dachsubstrat extensiv;substrat;0-12;mehrfärbig;1.10;m3;85.00
+Rindenmulch Pinie;mulch;15-25;rotbraun;0.45;m3;54.00
+Rindenmulch Fichte;mulch;0-40;braun;0.40;m3;32.00

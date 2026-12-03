@@ -1,0 +1,16 @@
+bezeichnung;typ;material;laenge_m;breite_m;hoehe_m;farbe;einheit;preis
+Hochbeet Lärche;hochbeet;holz;2.00;1.00;0.80;braun;stueck;289.00
+Hochbeet Cortenstahl;hochbeet;metall;2.00;1.00;0.80;rost;stueck;490.00
+Hochbeet Alu-Stecksystem;hochbeet;metall;2.00;1.00;0.77;anthrazit;stueck;379.00
+Gartenstatue Klassik;statue;steinguss;0.40;0.40;1.10;weiß;stueck;240.00
+Moderne Gartenskulptur;statue;edelstahl;0.50;0.30;1.40;silber;stueck;450.00
+Japanische Steinlaterne Rankei;statue;naturstein;0.45;0.45;0.90;grau;stueck;320.00
+Findling Granit klein;findling;naturstein;0.60;0.50;0.40;grau;stueck;85.00
+Findling Granit groß;findling;naturstein;1.20;0.90;0.80;grau;stueck;340.00
+Quellstein Basalt gebohrt;wasserobjekt;naturstein;0.35;0.35;0.75;anthrazit;stueck;195.00
+Gartenteich Fertigbecken 500L;teichbecken;kunststoff;1.75;1.20;0.55;schwarz;stueck;149.00
+Gartenteich Fertigbecken 1000L;teichbecken;kunststoff;2.40;1.40;0.62;schwarz;stueck;299.00
+Teichfolie EPDM 1.15mm;teichfolie;kautschuk;1.00;1.00;0.00115;schwarz;m2;12.90
+Teichfolie PVC 1.0mm;teichfolie;kunststoff;1.00;1.00;0.001;schwarz;m2;6.50
+Teichvlies Schutzvlies 500g;teichfolie;kunststoff;1.00;1.00;0.005;weiß;m2;3.20
+Pflanzkübel Faserzement;pflanzgefaess;faserzement;0.80;0.40;0.40;anthrazit;stueck;119.00
