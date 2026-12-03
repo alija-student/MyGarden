@@ -6,4 +6,13 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Catalogue data, loaded into the database on startup (Seeding/CatalogSeeder.cs) -->
+    <None Include="..\..\tables\csv\*.csv" Link="SeedData\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MyGarden.UnitTests" />
+    <InternalsVisibleTo Include="MyGarden.IntegrationTests" />
+  </ItemGroup>
 </Project>

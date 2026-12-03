@@ -4,6 +4,8 @@ WORKDIR /src
 
 COPY backend/global.json backend/Directory.Build.props backend/Directory.Packages.props ./
 COPY backend/src/ src/
+# Catalogue CSV files, copied next to the API by MyGarden.Infrastructure.csproj
+COPY backend/tables/csv/ tables/csv/
 RUN dotnet restore src/MyGarden.Api/MyGarden.Api.csproj
 RUN dotnet publish src/MyGarden.Api/MyGarden.Api.csproj -c Release -o /app --no-restore
 
