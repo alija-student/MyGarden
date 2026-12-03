@@ -28,8 +28,11 @@ MyGarden/
 │   ├── src/
 │   │   ├── MyGarden.Api/            # Program.cs, endpoints, appsettings
 │   │   ├── MyGarden.Application/    # services, DTOs, repository interfaces
-│   │   ├── MyGarden.Domain/         # entities: Garden, Plant, PlantPlacement
-│   │   └── MyGarden.Infrastructure/ # EF Core DbContext, migrations, repositories
+│   │   ├── MyGarden.Domain/         # entities: Garden, Plant, PlantPlacement, catalogue
+│   │   └── MyGarden.Infrastructure/ # EF Core DbContext, migrations, repositories, CSV seeding
+│   ├── tables/
+│   │   ├── csv/                  # catalogue data (plants, materials), loaded on startup
+│   │   └── txt/                  # notes
 │   ├── tests/
 │   │   ├── MyGarden.UnitTests/
 │   │   └── MyGarden.IntegrationTests/  # real PostgreSQL via Testcontainers
@@ -142,6 +145,10 @@ The API applies pending migrations on startup when `Database:MigrateOnStartup` i
 (set in `appsettings.Development.json`, `docker-compose.yml` and `k8s/api.yaml`).
 The integration tests apply all migrations to a fresh PostgreSQL container, so a broken
 migration fails CI.
+
+After the migrations, the API loads the catalogue CSV files from `backend/tables/csv`
+(new rows are added, changed rows updated, nothing is deleted). Format and allowed values:
+[docs/catalogue-data.md](docs/catalogue-data.md).
 
 ## Tests
 
