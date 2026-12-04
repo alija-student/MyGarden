@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('shows the garden list', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/gardens');
 
   await expect(page.getByRole('heading', { name: 'My gardens' })).toBeVisible();
   await expect(page.getByText('Could not reach the API')).toBeHidden();
@@ -9,7 +9,7 @@ test('shows the garden list', async ({ page }) => {
 
 test('creates a garden and opens it on the canvas', async ({ page }) => {
   const name = `E2E garden ${Date.now()}`;
-  await page.goto('/');
+  await page.goto('/gardens');
 
   await page.getByPlaceholder('Name').fill(name);
   await page.getByRole('button', { name: 'Create garden' }).click();
@@ -24,9 +24,9 @@ test('creates a garden and opens it on the canvas', async ({ page }) => {
   await expect(page.locator('.canvas canvas').first()).toBeVisible();
 });
 
-test('unknown routes redirect to the garden list', async ({ page }) => {
+test('unknown routes redirect to the homepage', async ({ page }) => {
   await page.goto('/does-not-exist');
 
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { name: 'My gardens' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Große Ideen/ })).toBeVisible();
 });
