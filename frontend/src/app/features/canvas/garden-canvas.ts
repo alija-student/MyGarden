@@ -27,6 +27,12 @@ const GRID_CM = 50;
     <div #container class="canvas"></div>
   `,
   styles: `
+    :host {
+      display: block;
+      max-width: 1280px;
+      margin: auto;
+      padding: 2rem 1.5rem 4rem;
+    }
     .canvas {
       max-width: 900px;
       border: 1px solid #c9d3c0;

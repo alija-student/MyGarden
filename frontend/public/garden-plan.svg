@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="600" viewBox="0 0 640 600" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#b5c5a5" stroke-opacity=".35"/></pattern>
+    <pattern id="deck" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#d9c6a5"/><path d="M0 0V16" stroke="#bba889" stroke-width="1"/></pattern>
+    <pattern id="soil" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#90785b"/><circle cx="3" cy="4" r=".8" fill="#d0b894"/></pattern>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="3" dy="7" stdDeviation="5" flood-color="#344b27" flood-opacity=".12"/></filter>
+    <g id="tree"><circle r="43" fill="#a2b77f"/><path d="M-30-10C-43-44 13-57 22-29 54-23 42 21 21 23 10 54-36 33-27 12-51 8-47-10-30-10Z" fill="#789658"/><path d="M-18-15C-28-39 6-39 15-22 40-19 28 11 13 13 2 34-23 20-20 1-34-1-30-17-18-15Z" fill="#8da66a"/><path d="M0 23V-20m0 22-16-11M0 10 17-5" stroke="#567546" stroke-width="1.7" stroke-linecap="round"/></g>
+    <g id="bush"><circle r="18" fill="#7f995b"/><circle cx="-6" cy="-4" r="12" fill="#a3b87c"/><circle cx="7" cy="5" r="10" fill="#91a968"/></g>
+    <g id="lettuce"><path d="M-10-3C-17-14 0-19 4-10 15-16 21 0 10 4 15 16-2 20-6 10-17 13-21-1-10-3Z" fill="#a8ba79"/><circle r="7" fill="#788f4c"/><path d="m-5-3 5 5 5-6M0 2v5" stroke="#c6d39e" stroke-width="1.5"/></g>
+    <g id="flower"><circle r="15" fill="#81945e"/><g fill="#d5b9c9"><circle cx="-5" cy="-4" r="4"/><circle cx="4" cy="-5" r="4"/><circle cx="5" cy="4" r="4"/><circle cx="-4" cy="5" r="4"/></g><circle r="3" fill="#e6d49b"/></g>
+  </defs>
+  <path d="M74 63H568V524H74Z" fill="url(#grid)"/>
+  <g transform="rotate(-8 320 295)">
+    <rect x="113" y="85" width="414" height="418" rx="8" fill="#d7dfc2" filter="url(#shadow)"/>
+    <rect x="123" y="95" width="394" height="398" rx="3" stroke="#8f9e76" stroke-width="2"/>
+    <rect x="137" y="109" width="366" height="370" rx="3" fill="#c3d19f"/>
+    <path d="M137 362H503V479H137Z" fill="url(#deck)"/>
+    <path d="M137 109H174V350H137ZM137 109H503V143H137ZM466 143H503V350H466Z" fill="#a7bb86"/>
+    <rect x="186" y="154" width="268" height="193" rx="46" fill="#b6c98f"/>
+    <rect x="198" y="166" width="244" height="169" rx="38" stroke="#a4bc7d" stroke-dasharray="3 6"/>
+    <path d="M329 482V357C329 303 416 326 416 270V141" stroke="#e8e4d3" stroke-width="24"/>
+    <path d="M329 482V357C329 303 416 326 416 270V141" stroke="#d5ceba" stroke-width="1" stroke-dasharray="2 7"/>
+    <g filter="url(#shadow)">
+      <rect x="193" y="180" width="66" height="112" rx="3" fill="#b59b75"/><rect x="199" y="186" width="54" height="100" fill="url(#soil)"/>
+      <rect x="276" y="180" width="66" height="112" rx="3" fill="#b59b75"/><rect x="282" y="186" width="54" height="100" fill="url(#soil)"/>
+      <g><use href="#lettuce" x="214" y="204"/><use href="#lettuce" x="238" y="204"/><use href="#lettuce" x="214" y="235"/><use href="#lettuce" x="238" y="235"/><use href="#lettuce" x="214" y="266"/><use href="#lettuce" x="238" y="266"/></g>
+      <g fill="#b7bb76"><ellipse cx="297" cy="208" rx="7" ry="15"/><ellipse cx="325" cy="208" rx="7" ry="15"/><ellipse cx="297" cy="240" rx="7" ry="15"/><ellipse cx="325" cy="240" rx="7" ry="15"/><ellipse cx="297" cy="272" rx="7" ry="15"/><ellipse cx="325" cy="272" rx="7" ry="15"/></g>
+      <g stroke="#6e8d4e" stroke-width="2"><path d="M297 194V282m28-88v88"/></g>
+    </g>
+    <g filter="url(#shadow)"><use href="#tree" x="153" y="143"/><use href="#tree" x="485" y="148"/><use href="#tree" x="480" y="310"/></g>
+    <use href="#bush" x="157" y="222"/><use href="#bush" x="155" y="255"/><use href="#bush" x="155" y="289"/><use href="#bush" x="155" y="325"/>
+    <use href="#flower" x="259" y="124"/><use href="#flower" x="291" y="124"/><use href="#flower" x="323" y="124"/><use href="#flower" x="355" y="124"/>
+    <use href="#bush" x="485" y="223"/><use href="#flower" x="483" y="257"/>
+    <g transform="translate(226 414)" filter="url(#shadow)">
+      <g fill="#f7f2e7" stroke="#b8aa8e" stroke-width="2"><rect x="-15" y="-57" width="30" height="29" rx="5"/><rect x="-15" y="28" width="30" height="29" rx="5"/><rect x="-57" y="-15" width="29" height="30" rx="5"/><rect x="28" y="-15" width="29" height="30" rx="5"/></g>
+      <circle r="35" fill="#e7ddc6" stroke="#b6a58a" stroke-width="2"/><circle r="9" fill="#879f60"/><path d="M-5-3 2 5 6-4" stroke="#c0cf9a" stroke-width="2"/>
+    </g>
+    <g transform="translate(402 414) rotate(90)" filter="url(#shadow)"><rect x="-23" y="-40" width="46" height="80" rx="5" fill="#f0eadc" stroke="#b8ab90" stroke-width="2"/><path d="M-19-16H19m-38 12h38m-38 12h38m-38 12h38" stroke="#c9c1ac"/><rect x="-17" y="-33" width="34" height="17" rx="4" fill="#acb68c"/></g>
+    <g fill="#857458"><circle cx="475" cy="450" r="14"/><circle cx="481" cy="414" r="11"/></g><use href="#bush" x="475" y="450" transform="translate(142 135) scale(.7)"/><use href="#flower" x="481" y="414"/>
+    <path d="M113 516H527M113 511v10m414-10v10" stroke="#899776"/>
+    <rect x="287" y="507" width="65" height="20" rx="10" fill="#edf2e7"/><text x="320" y="521" text-anchor="middle" fill="#667653" font-family="sans-serif" font-size="12">Deine Idee</text>
+  </g>
+  <g transform="translate(558 72)" stroke="#647555"><path d="M0 30V0m-5 8 5-8 5 8" stroke-width="1.5"/><text x="0" y="-9" fill="#647555" stroke="none" text-anchor="middle" font-family="sans-serif" font-size="11">N</text></g>
+  <path d="m62 419 7-7m-2 24 11-11m473-198 8-8" stroke="#bbc8a8" stroke-width="1.5"/>
+</svg>
