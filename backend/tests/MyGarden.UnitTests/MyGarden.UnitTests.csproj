@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\MyGarden.Application\MyGarden.Application.csproj" />
+    <ProjectReference Include="..\..\src\MyGarden.Infrastructure\MyGarden.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

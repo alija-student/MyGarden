@@ -25,7 +25,9 @@ Docker Desktop must be running. Run commands from the repo root.
 | API on host | `dotnet run --project backend/src/MyGarden.Api` | http://localhost:5080 |
 | Frontend on host | `cd frontend && npm ci && npm start` | http://localhost:4200 (proxies `/api` to 5080) |
 
-The API applies EF Core migrations on startup (`Database:MigrateOnStartup`).
+The API applies EF Core migrations on startup (`Database:MigrateOnStartup`) and then loads the
+catalogue CSV files from `backend/tables/csv` (`Infrastructure/Seeding`). The CSV data comes from
+Albin; don't hand-edit values. Format and allowed values: `docs/catalogue-data.md`.
 
 ## Known pitfalls
 

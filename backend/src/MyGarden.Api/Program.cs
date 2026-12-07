@@ -12,10 +12,12 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
-// Containers (docker compose, Leocloud) have nobody to run `dotnet ef database update`
+// Containers (docker compose, Leocloud) have nobody to run `dotnet ef database update`.
+// Afterwards the catalogue (plants, materials) is loaded from backend/tables/csv.
 if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 {
     await app.Services.MigrateDatabaseAsync();
+    await app.Services.SeedCatalogAsync();
 }
 
 if (app.Environment.IsDevelopment())

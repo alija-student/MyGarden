@@ -6,6 +6,7 @@
 | [Project design](project-design.md) | Architecture, technology decisions, API, deployment |
 | [Use cases](use-cases.md) | Actors, use case diagram, use case descriptions |
 | [ER diagram](er-diagram.md) | Database schema |
+| [Catalogue data](catalogue-data.md) | CSV format and import of plants and materials (German) |
 | [UML diagrams](uml-diagrams.md) | Class, component, sequence and deployment diagrams |
 | [User stories](user-stories.md) | Product backlog for the GitHub Project |
 | [System tests](system-tests.md) | Manual system test cases and execution log |
