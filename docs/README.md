@@ -7,6 +7,7 @@
 | [Use cases](use-cases.md) | Actors, use case diagram, use case descriptions |
 | [ER diagram](er-diagram.md) | Database schema |
 | [Catalogue data](catalogue-data.md) | CSV format and import of plants and materials (German) |
+| [Catalogue API](catalogue-api.md) | Endpoints and frontend service for the catalogue (German, for the frontend) |
 | [UML diagrams](uml-diagrams.md) | Class, component, sequence and deployment diagrams |
 | [User stories](user-stories.md) | Product backlog for the GitHub Project |
 | [System tests](system-tests.md) | Manual system test cases and execution log |
