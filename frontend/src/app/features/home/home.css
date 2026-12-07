@@ -1,0 +1,41 @@
+:host { display: block; }
+.hero, .section-width, .principles { max-width: 1280px; margin: auto; padding: 0 3rem; }
+.hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 2rem; padding-top: 2rem; padding-bottom: 4rem; }
+.hero .eyebrow { display: flex; align-items: center; gap: .7rem; }
+.tiny-leaf { width: 14px; height: 20px; border-radius: 15px 0; background: #789552; transform: rotate(20deg); }
+h1 { font-size: clamp(3rem, 5.2vw, 4.7rem); line-height: 1.06; letter-spacing: -.055em; font-weight: 550; margin: 1.8rem 0; }
+em { font-family: Georgia, serif; font-weight: 400; color: #64814d; }
+.intro { max-width: 380px; font-size: 1.05rem; line-height: 1.8; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.hero-note { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1.25rem; font-size: .8rem; color: var(--muted); }
+.hero-visual { position: relative; margin: 0; padding: 1.5rem 1.5rem 3.5rem; background: #edf2e7; border-radius: 46% 46% 12px 12px; }
+.plan-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 3rem 1.5rem 0; font-size: .8rem; }
+.garden-plan { display: block; width: 100%; height: auto; }
+.plan-caption { position: relative; margin: -2rem 0 0 -2.5rem; padding: 1rem 1.25rem; width: fit-content; display: flex; gap: .8rem; align-items: center; background: #fff; box-shadow: 0 12px 30px #244b3b0d; border: 1px solid #e6ecdf; border-radius: 9px; font-size: .8rem; line-height: 1.7; color: var(--muted); }
+.plan-caption strong { color: var(--forest); font-weight: 600; }
+.caption-icon { font-size: 2rem; color: #8d9f61; }
+.principles { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-block: 1px solid var(--line); padding-block: 1.4rem; }
+.principles > span:first-child { color: var(--muted); font-size: .8rem; }
+.principles p { font-size: .95rem; margin: 0; }
+.asterisk { color: #8da165; }
+.steps { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+.section-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+h2 { font-size: clamp(2rem, 3.1vw, 2.9rem); letter-spacing: -.045em; line-height: 1.2; font-weight: 500; margin: 1rem 0; }
+.section-heading > p { max-width: 300px; }
+p { line-height: 1.75; }
+.section-heading > p, article p, .idea-copy > p:not(.eyebrow), details p { color: var(--muted); }
+.step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.step-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: #647d4d; font-weight: 600; }
+h3 { font-weight: 600; font-size: 1.2rem; letter-spacing: -.03em; margin: .6rem 0; }
+article p { margin-top: .6rem; font-size: .95rem; }
+.idea-section { background: #eff3e9; }
+.idea-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding-top: 4rem; padding-bottom: 4rem; align-items: center; }
+.idea-copy > p:not(.eyebrow) { max-width: 430px; }
+.text-link { display: inline-block; font-weight: 600; text-underline-offset: 6px; margin-top: .5rem; }
+.faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; padding-top: 5rem; padding-bottom: 5rem; }
+details { border-bottom: 1px solid var(--line); padding: 1.25rem 0; }summary { font-weight: 600; line-height: 1.5; padding-right: 1rem; }details p { font-size: .95rem; }
+.closing { margin-bottom: 4rem; padding-block: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .hero, .section-width, .principles { padding-inline: 1.5rem; }.hero { gap: 1.5rem; }.plan-heading { padding-inline: 0; }.plan-heading .eyebrow { display: none; }.principles { flex-wrap: wrap; }.principles > span:first-child { flex-basis: 100%; }.step-grid { gap: 1.25rem; } }
+@media (max-width: 650px) {
+  .hero { grid-template-columns: 1fr; padding-top: 1rem; padding-bottom: 2.5rem; }.hero-copy { padding-bottom: 0; }h1 { font-size: 3.4rem; }.hero-visual { max-width: 480px; width: 100%; margin: auto; }.plan-caption { margin-left: -.5rem; }.principles p { font-size: .8rem; }.principles { gap: .6rem; }.steps { padding-block: 3rem; }.section-heading { display: block; }.section-heading > p { max-width: none; }.step-grid, .idea-inner, .faq { grid-template-columns: 1fr; }.step-grid { gap: 2rem; }.idea-inner { gap: 1rem; padding-block: 2rem; }.faq { gap: 1rem; padding-block: 3rem; }.closing { align-items: flex-start; flex-direction: column; margin-bottom: 2rem; }
+}

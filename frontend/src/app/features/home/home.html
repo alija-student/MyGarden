@@ -1,0 +1,77 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="tiny-leaf" aria-hidden="true"></span>Dein digitaler Gartenplaner</p>
+    <h1 id="hero-title">Große Ideen.<br />Kleine Auszeit.<br /><em>Dein Garten.</em></h1>
+    <p class="intro">Mach aus „irgendwann“ einen Gartenplan. Gib deinen Ideen einen Platz und
+      entdecke, was in deinem Stück Grün steckt.</p>
+    <div class="hero-actions">
+      <a class="button" routerLink="/gardens">Meinen Garten planen</a>
+      <a class="button secondary" href="#so-gehts">So funktioniert’s</a>
+    </div>
+    <p class="hero-note"><span aria-hidden="true">✓</span> Direkt im Browser
+      <span class="note-divider" aria-hidden="true">/</span> In deinem eigenen Tempo</p>
+  </div>
+  <figure class="hero-visual">
+    <div class="plan-heading"><span>Ein bisschen Vorfreude</span><span class="eyebrow">Die Draufsicht</span></div>
+    <img class="garden-plan" src="/garden-plan.svg" width="640" height="600"
+      alt="Illustrativer Gartenplan mit Terrasse, Rasen, Gemüsebeeten und Bäumen in der Draufsicht" />
+    <figcaption class="plan-caption"><span class="caption-icon" aria-hidden="true">✳</span>
+      <span><strong>Hier könnte dein Lieblingsplatz sein.</strong><br />Ein Beispiel, viele Möglichkeiten.</span>
+    </figcaption>
+  </figure>
+</section>
+
+<div class="principles" aria-label="Das macht MyGarden aus">
+  <span>Für dein Stück Grün gemacht</span>
+  <p>Weniger Zettelwirtschaft.</p><span class="asterisk" aria-hidden="true">✳</span>
+  <p>Mehr Überblick.</p><span class="asterisk" aria-hidden="true">✳</span><p>Platz für deine Ideen.</p>
+</div>
+
+<section class="steps section-width" id="so-gehts" aria-labelledby="steps-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">Von der Idee zum Plan</p><h2 id="steps-title">Dein grünes Projekt.<br /><em>Einfach anfangen.</em></h2></div>
+    <p>Ob erster Gemüsegarten oder neuer Lieblingsplatz: Ein guter Plan beginnt mit dem ersten Schritt.</p>
+  </div>
+  <div class="step-grid">
+    <article>
+      <app-home-art kind="plot" />
+      <span class="step-label">Die Grundlage</span><h3>Gib deinem Garten Raum.</h3>
+      <p>Lege einen Garten mit Namen und Abmessungen an. So wird aus deiner Idee ein konkretes Projekt.</p>
+    </article>
+    <article>
+      <app-home-art kind="plant" />
+      <span class="step-label">Der erste Entwurf</span><h3>Probiere dich aus.</h3>
+      <p>Öffne deinen Garten im Editor und verschiebe die Beispielpflanze. Das Raster hilft dir, Abstände einzuschätzen.</p>
+    </article>
+    <article>
+      <app-home-art kind="folder" />
+      <span class="step-label">Dein Überblick</span><h3>Alles an einem Platz.</h3>
+      <p>Deine angelegten Gärten findest du in deiner Übersicht. Wähle einen aus und öffne ihn wieder im Editor.</p>
+    </article>
+  </div>
+</section>
+
+<section class="idea-section" aria-labelledby="idea-title">
+  <div class="idea-inner section-width">
+    <app-home-art kind="sprout" />
+    <div class="idea-copy"><p class="eyebrow">Raum zum Wachsen</p><h2 id="idea-title">Dein Garten muss nicht<br />perfekt sein.<br /><em>Nur deiner.</em></h2>
+      <p>Ein Beet für frische Kräuter. Ein Platz für den Morgenkaffee. Oder einfach mehr Grün vor der Tür.
+        Sammle deine Ideen und mach den ersten Schritt mit MyGarden.</p>
+      <a class="text-link" routerLink="/gardens">Zu meinen Gärten</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq section-width" aria-labelledby="faq-title">
+  <div><p class="eyebrow">Gut zu wissen</p><h2 id="faq-title">Noch eine<br /><em>kleine Frage?</em></h2></div>
+  <div class="faq-list">
+    <details><summary>Was brauche ich für meinen ersten Gartenplan?</summary><p>Einen Namen für deinen Garten und seine Breite und Länge. Die Maße gibst du beim Anlegen in Zentimetern ein. Danach kannst du den Garten im Editor öffnen.</p></details>
+    <details><summary>Muss ich etwas installieren?</summary><p>Nein. Du nutzt MyGarden direkt in deinem Browser. Über „Meine Gärten“ kommst du zur Gartenübersicht und kannst deinen ersten Garten anlegen.</p></details>
+    <details><summary>Ist der Beispielgarten oben mein fertiger Plan?</summary><p>Die Illustration zeigt eine Gartenidee zur Inspiration. Dein eigener Garten startet als rechteckige Fläche mit Raster und einer verschiebbaren Beispielpflanze. MyGarden wird als Schulprojekt weiterentwickelt.</p></details>
+  </div>
+</section>
+
+<section class="closing section-width" aria-labelledby="closing-title">
+  <div><p class="eyebrow">Der beste Moment ist jetzt</p><h2 id="closing-title">Etwas Schönes beginnt<br /><em>mit deinem ersten Plan.</em></h2></div>
+  <a class="button" routerLink="/gardens">Jetzt Garten anlegen</a>
+</section>

@@ -1,0 +1,26 @@
+:host { display: block; }
+.step-art { height: 180px; background: #f0f3ea; border-radius: 9px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 1.6rem; }
+
+.plot { position: relative; width: 140px; height: 95px; border: 1px dashed #7e9263; padding: 8px; transform: rotate(-8deg); }
+.plot i { display: block; height: 100%; background: #cbd9af; border: 1px solid #a8bb8c; }
+.plot span, .plot b { position: absolute; font-size: .75rem; font-weight: 400; }
+.plot span { top: -24px; left: 55px; }.plot b { right: -30px; top: 36px; }
+.plant-art { background: #eaf0e7; gap: 16px; }
+.plant-ring { display: grid; place-items: center; border: 1px dashed #9caf8a; border-radius: 50%; width: 115px; height: 115px; }
+.plant-ring span { font-size: 100px; color: #688553; line-height: 1; }
+.plant-small { font-size: 65px; color: #9baa70; }
+.cursor { position: absolute; width: 22px; height: 28px; background: #244b3b; clip-path: polygon(0 0, 100% 68%, 55% 68%, 33% 100%); left: 56%; top: 60%; transform: rotate(-15deg); }
+.garden-file { background: white; padding: 17px 23px; width: 150px; transform: rotate(-7deg); border: 1px solid #dae2d1; box-shadow: 5px 7px 0 #dce5d2; border-radius: 6px; }
+.garden-file span { display: block; font-size: .75rem; margin: 3px 0 9px; }.garden-file i { display: block; height: 4px; background: #e4e9dc; margin-top: 5px; }.garden-file i:last-child { width: 65%; }
+.file-check { position: absolute; top: 100px; left: 61%; padding: 5px 10px; background: #36573e; color: white; border-radius: 50%; }
+
+.idea-drawing { height: 300px; position: relative; text-align: center; }
+.sun { position: absolute; right: 15%; top: 0; font-size: 85px; color: #b69a50; }
+.sprout { position: absolute; width: 140px; height: 180px; left: calc(50% - 70px); top: 50px; }
+.sprout span { position: absolute; width: 4px; height: 100px; background: #496942; top: 70px; left: 68px; transform: rotate(4deg); }
+.sprout i, .sprout b { position: absolute; width: 76px; height: 105px; border-radius: 90% 0 90% 0; background: #78985c; top: 10px; left: 66px; transform: rotate(5deg); }
+.sprout b { width: 65px; height: 85px; left: 2px; top: 50px; transform: scaleX(-1) rotate(10deg); background: #a4b67b; }
+.ground-line { position: absolute; top: 225px; left: 18%; width: 64%; height: 1px; background: #a7b49b; }
+.idea-drawing p { position: absolute; top: 235px; width: 100%; font-family: Georgia, serif; font-style: italic; color: #748164; }
+
+@media (max-width: 650px) { .step-art { height: 200px; } .idea-drawing { height: 280px; } }

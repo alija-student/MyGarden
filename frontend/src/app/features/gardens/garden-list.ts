@@ -33,6 +33,12 @@ import { Garden } from '../../shared/models/garden';
     </form>
   `,
   styles: `
+    :host {
+      display: block;
+      max-width: 1280px;
+      margin: auto;
+      padding: 2rem 1.5rem 4rem;
+    }
     .error {
       color: #b00020;
     }
