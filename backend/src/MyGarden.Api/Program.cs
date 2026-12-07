@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using MyGarden.Application;
+using MyGarden.Application.Catalog;
 using MyGarden.Application.Gardens;
 using MyGarden.Infrastructure;
 
@@ -6,6 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
+// Send enums as text ("FullSun" instead of 0), so the frontend does not depend on their order.
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -50,6 +55,12 @@ gardens.MapPost("/", async (CreateGardenRequest request, IGardenService service,
         return Results.ValidationProblem(new Dictionary<string, string[]> { ["request"] = [ex.Message] });
     }
 });
+
+// Catalogue (read-only, filled from backend/tables/csv on startup)
+api.MapGet("/plants", (ICatalogService service, CancellationToken ct) => service.GetPlantsAsync(ct));
+api.MapGet("/bulk-materials", (ICatalogService service, CancellationToken ct) => service.GetBulkMaterialsAsync(ct));
+api.MapGet("/garden-objects", (ICatalogService service, CancellationToken ct) => service.GetGardenObjectsAsync(ct));
+api.MapGet("/hardscapes", (ICatalogService service, CancellationToken ct) => service.GetHardscapesAsync(ct));
 
 app.Run();
 

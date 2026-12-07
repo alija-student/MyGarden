@@ -57,8 +57,12 @@ Base path: `/api`. Errors use RFC 9457 problem details.
 | GET | `/api/gardens` | All gardens, sorted by name | 200 |
 | GET | `/api/gardens/{id}` | One garden | 200, 404 |
 | POST | `/api/gardens` | Create a garden `{ name, widthCm, lengthCm }` | 201, 400 |
+| GET | `/api/plants` | Plant catalogue, sorted by name | 200 |
+| GET | `/api/bulk-materials` | Bulk materials (gravel, soil …), sorted by category and name | 200 |
+| GET | `/api/garden-objects` | Garden objects (raised beds, ponds …), sorted by category and name | 200 |
+| GET | `/api/hardscapes` | Walls and paving, sorted by category and name | 200 |
 
-Planned: `PUT`/`DELETE` for gardens, `/api/plants`, `/api/gardens/{id}/placements`.
+Enums are sent as text (`"FullSun"`). Planned: `PUT`/`DELETE` for gardens, `/api/gardens/{id}/placements`.
 The OpenAPI document is available at `/openapi/v1.json` in development.
 
 ## Frontend structure

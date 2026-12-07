@@ -16,3 +16,19 @@ Content-Type: application/json
   "widthCm": 400,
   "lengthCm": 250
 }
+
+###
+
+GET {{host}}/api/plants
+
+###
+
+GET {{host}}/api/bulk-materials
+
+###
+
+GET {{host}}/api/garden-objects
+
+###
+
+GET {{host}}/api/hardscapes
