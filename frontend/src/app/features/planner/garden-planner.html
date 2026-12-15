@@ -1,0 +1,286 @@
+<div class="planner">
+  <header class="planner-head">
+    <a class="back" routerLink="/gardens">← Meine Gärten</a>
+    <p class="eyebrow">Gartenplaner</p>
+    <h1>{{ garden()?.name ?? 'Garten wird geladen …' }}</h1>
+    @if (garden(); as g) {
+    <p class="meta">
+      {{ number(g.widthCm / 100) }} m × {{ number(g.lengthCm / 100) }} m · {{
+      objects().length }} Objekte
+    </p>
+    }
+  </header>
+
+  @if (loadError()) {
+  <p class="error" role="alert">{{ loadError() }}</p>
+  }
+
+  <div class="toolbar" role="toolbar" aria-label="Plan bearbeiten">
+    <button
+      type="button"
+      class="button"
+      (click)="save()"
+      [disabled]="!garden()"
+    >
+      Speichern@if (unsaved()) {<span
+        class="dot"
+        aria-label="(ungespeicherte Änderungen)"
+        >●</span
+      >}
+    </button>
+    <button
+      type="button"
+      class="button secondary"
+      (click)="undo()"
+      [disabled]="!canUndo()"
+      title="Strg + Z"
+    >
+      Rückgängig
+    </button>
+    <button
+      type="button"
+      class="button secondary"
+      (click)="remove()"
+      [disabled]="!selectedId()"
+      title="Entf"
+    >
+      Löschen
+    </button>
+    <button type="button" class="button secondary" (click)="calculate()">
+      Kosten berechnen
+    </button>
+    <p class="status" role="status" aria-live="polite">{{ status() }}</p>
+  </div>
+
+  <div class="workspace">
+    <section class="plan-area" aria-label="Gartenplan">
+      <div #canvas class="canvas"></div>
+      <p class="hint">
+        Ziehe Einträge aus dem Katalog auf den Plan oder klicke „Platzieren“.
+        Ein Kästchen = 50 cm. Objekte verschieben: ziehen. Drehen: am runden
+        Griff über dem ausgewählten Objekt.
+      </p>
+
+      @if (selected(); as sel) {
+      <div class="selection" aria-label="Ausgewähltes Objekt">
+        <div>
+          <span class="group-tag">{{ sel.entry.group }}</span>
+          <strong>{{ sel.entry.name }}</strong>
+          <span class="muted">
+            {{ number(sel.obj.widthCm) }} × {{ number(sel.obj.lengthCm) }} cm
+            @if (sel.entry.rotatable) { · {{ sel.obj.rotation }}° } · {{
+            euro(sel.cost) }}
+          </span>
+        </div>
+        <div class="selection-actions">
+          @if (sel.entry.rotatable) {
+          <button
+            type="button"
+            class="small"
+            (click)="rotate(-45)"
+            aria-label="45 Grad nach links drehen"
+          >
+            ↺ 45°
+          </button>
+          <button
+            type="button"
+            class="small"
+            (click)="rotate(45)"
+            aria-label="45 Grad nach rechts drehen"
+          >
+            ↻ 45°
+          </button>
+          } @if (sel.entry.unit === 'CubicMetre') {
+          <label class="depth"
+            >Schichtdicke
+            <input
+              type="number"
+              min="1"
+              max="100"
+              [value]="sel.obj.depthCm"
+              (change)="setDepth($any($event.target).value)"
+            />
+            cm
+          </label>
+          }
+        </div>
+      </div>
+      }
+    </section>
+
+    <aside class="sidebar">
+      <div class="tabs" role="tablist" aria-label="Seitenleiste">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="tab() === 'catalog'"
+          (click)="tab.set('catalog')"
+        >
+          Katalog
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="tab() === 'placed'"
+          (click)="tab.set('placed')"
+        >
+          Platzierte Objekte <span class="count">{{ objects().length }}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="tab() === 'cost'"
+          (click)="tab.set('cost')"
+        >
+          Kosten
+        </button>
+      </div>
+
+      @switch (tab()) { @case ('catalog') {
+      <div class="panel" role="tabpanel" aria-label="Katalog">
+        <div class="kinds">
+          @for (k of kinds; track k[0]) {
+          <button
+            type="button"
+            class="chip"
+            [class.active]="kind() === k[0]"
+            (click)="kind.set(k[0])"
+          >
+            {{ k[1] }}
+          </button>
+          }
+        </div>
+        <input
+          class="search"
+          type="search"
+          placeholder="Suchen, z. B. Ahorn oder Hochbeet"
+          aria-label="Katalog durchsuchen"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+        <ul class="entries">
+          @for (entry of visibleEntries(); track entry.key) {
+          <li draggable="true" (dragstart)="onDragStart($event, entry)">
+            <span
+              class="swatch"
+              [class.round]="entry.shape === 'circle'"
+              [style.background]="entry.fill"
+            ></span>
+            <span class="entry-text">
+              <strong>{{ entry.name }}</strong>
+              <small>{{ entry.group }} · {{ entry.detail }}</small>
+              <small
+                >{{ euro(entry.price) }} / {{ unitLabels[entry.unit] }}</small
+              >
+            </span>
+            <button
+              type="button"
+              class="small"
+              (click)="place(entry)"
+              [disabled]="!garden()"
+              [attr.aria-label]="entry.name + ' platzieren'"
+            >
+              Platzieren
+            </button>
+          </li>
+          } @empty {
+          <li class="empty">
+            {{ entries().length ? 'Nichts gefunden.' : 'Katalog wird geladen …'
+            }}
+          </li>
+          }
+        </ul>
+      </div>
+      } @case ('placed') {
+      <div class="panel" role="tabpanel" aria-label="Platzierte Objekte">
+        @for (group of placed(); track group.name) {
+        <h3>
+          {{ group.name }} <span class="count">{{ group.items.length }}</span>
+        </h3>
+        <ul class="placed">
+          @for (item of group.items; track item.object.id) {
+          <li [class.selected]="item.object.id === selectedId()">
+            <button
+              type="button"
+              class="placed-item"
+              (click)="select(item.object.id)"
+            >
+              <span
+                class="swatch"
+                [class.round]="item.entry.shape === 'circle'"
+                [style.background]="item.entry.fill"
+              ></span>
+              <span>{{ item.entry.name }}</span>
+              <small
+                >{{ number(item.object.widthCm) }} × {{
+                number(item.object.lengthCm) }} cm</small
+              >
+            </button>
+            <button
+              type="button"
+              class="icon"
+              (click)="remove(item.object.id)"
+              [attr.aria-label]="item.entry.name + ' löschen'"
+            >
+              ×
+            </button>
+          </li>
+          }
+        </ul>
+        } @empty {
+        <p class="empty">
+          Noch nichts platziert. Wähle im Katalog eine Pflanze oder ein Objekt
+          aus.
+        </p>
+        }
+      </div>
+      } @case ('cost') {
+      <div class="panel" role="tabpanel" aria-label="Kosten">
+        @for (group of cost().groups; track group.name) {
+        <h3>{{ group.name }}</h3>
+        <table>
+          <thead class="sr-only">
+            <tr>
+              <th>Artikel</th>
+              <th>Menge</th>
+              <th>Summe</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of group.items; track line.key) {
+            <tr>
+              <td>
+                {{ line.name }}<small
+                  >{{ euro(line.unitPrice) }} / {{ unitLabels[line.unit]
+                  }}</small
+                >
+              </td>
+              <td class="num">
+                {{ number(line.quantity) }} {{ unitLabels[line.unit] }}
+              </td>
+              <td class="num">{{ euro(line.total) }}</td>
+            </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Summe {{ group.name }}</td>
+              <td class="num">{{ euro(group.total) }}</td>
+            </tr>
+          </tfoot>
+        </table>
+        } @empty {
+        <p class="empty">Noch keine Kosten: Der Plan ist leer.</p>
+        }
+        <p class="total">
+          <span>Gesamt</span><strong>{{ euro(cost().total) }}</strong>
+        </p>
+        <p class="note">
+          Richtpreise laut Katalog. Flächen und Schüttgut werden nach Größe auf
+          dem Plan berechnet.
+        </p>
+      </div>
+      } }
+    </aside>
+  </div>
+</div>
