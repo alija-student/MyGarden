@@ -33,6 +33,6 @@ test('homepage stays within a mobile viewport', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Meinen Garten planen', exact: true })).toBeVisible();
-  await expect(page.getByAltText(/Illustrativer Gartenplan/)).toBeVisible();
+  await expect(page.getByAltText(/Beispielplan im MyGarden-Gartenplaner/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
