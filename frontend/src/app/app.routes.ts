@@ -16,5 +16,10 @@ export const routes: Routes = [
     path: 'gardens/:id',
     loadComponent: () => import('./features/canvas/garden-canvas').then((m) => m.GardenCanvas),
   },
+  {
+    path: 'katalog',
+    title: 'Pflanzenkatalog – MyGarden',
+    loadComponent: () => import('./katalog/katalog.component').then((m) => m.KatalogComponent),
+  },
   { path: '**', redirectTo: '' },
 ];
