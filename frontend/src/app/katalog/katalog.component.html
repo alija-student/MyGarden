@@ -1,0 +1,82 @@
+<main class="catalog">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">MY GARDEN</p>
+      <h1>Pflanzenkatalog</h1>
+      <p class="intro">Pflanzen entdecken und nach Eigenschaften filtern.</p>
+    </div>
+    <div class="count" *ngIf="geladen">
+      <strong>{{ gefiltertePflanzen.length }}</strong>
+      <span>von {{ pflanzen.length }} Pflanzen</span>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="Katalogfilter">
+    <div class="search">
+      <label for="suchtext">Pflanze suchen</label>
+      <input id="suchtext" type="search" [(ngModel)]="suchtext"
+             placeholder="Name, lateinischer Name oder Eigenschaft …">
+    </div>
+
+    <div class="filter-grid">
+      <div class="filter" *ngFor="let feld of filterFelder">
+        <label [for]="feld.key">{{ feld.label }}</label>
+        <select [id]="feld.key" [(ngModel)]="filter[feld.key]">
+          <option value="">Alle</option>
+          <option *ngFor="let option of optionen(feld.key)" [value]="option">
+            {{ option | titlecase }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <button class="reset" type="button" (click)="zuruecksetzen()">Filter zurücksetzen</button>
+  </section>
+
+  <p class="message" *ngIf="!geladen">Pflanzenkatalog wird geladen …</p>
+  <p class="message error" *ngIf="ladeFehler">{{ ladeFehler }}</p>
+  <p class="message" *ngIf="geladen && !ladeFehler && gefiltertePflanzen.length === 0">
+    Keine Pflanzen gefunden. Passe die Suche oder Filter an.
+  </p>
+
+  <section class="plant-grid" *ngIf="geladen && !ladeFehler">
+    <article class="plant-card" *ngFor="let p of gefiltertePflanzen">
+      <img
+        class="plant-image"
+        [src]="bildUrl(p)"
+        [alt]="p.deutschername || p.lateinischername"
+        width="160"
+        height="160"
+        loading="lazy"
+        (error)="bildNichtGefunden($event)">
+
+      <div class="plant-content">
+      <div class="card-top">
+        <span class="group">{{ p.pflanzentyp | titlecase }}</span>
+        <span class="price">{{ formatPreis(p.preis) }}</span>
+      </div>
+      <h2>{{ p.deutschername }}</h2>
+      <p class="latin">{{ p.lateinischername }}</p>
+
+      <div class="dimensions">
+        <div><span>Höhe</span><strong>{{ p.wuchshoehe }} m</strong></div>
+        <div><span>Breite</span><strong>{{ p.wuchsbreite }} m</strong></div>
+      </div>
+
+      <dl class="details">
+        <div><dt>Blüte</dt><dd>{{ p.bluetenfarbe | titlecase }} · {{ p.bluetezeit | titlecase }}</dd></div>
+        <div><dt>Standort</dt><dd>{{ p.standort | titlecase }}</dd></div>
+        <div><dt>Boden</dt><dd>{{ p.boden | titlecase }}</dd></div>
+        <div><dt>Heimat</dt><dd>{{ p.heimat | titlecase }}</dd></div>
+      </dl>
+
+      <div class="tags">
+        <span [class.yes]="p.immergruen === 'ja'">{{ p.immergruen === 'ja' ? 'Immergrün' : 'Laubabwerfend' }}</span>
+        <span [class.yes]="p.insektenfreundlich === 'ja'">
+          {{ p.insektenfreundlich === 'ja' ? 'Insektenfreundlich' : 'Nicht als insektenfreundlich markiert' }}
+        </span>
+      </div>
+      </div>
+    </article>
+  </section>
+</main>
