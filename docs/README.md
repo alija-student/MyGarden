@@ -2,6 +2,7 @@
 
 | Document | Content |
 |---|---|
+| [Projektauftrag (German)](MyGarden_Projektauftrag.md) | Team, requirements, project scope and technical design |
 | [Project charter](project-charter.md) | Goals, scope, team, milestones, risks |
 | [Project design](project-design.md) | Architecture, technology decisions, API, deployment |
 | [Use cases](use-cases.md) | Actors, use case diagram, use case descriptions |
