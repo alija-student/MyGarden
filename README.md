@@ -42,7 +42,8 @@ MyGarden/
 │   │   ├── core/                 # API client, interceptors
 │   │   ├── features/
 │   │   │   ├── canvas/           # Konva garden editor (Stage, Layer, Shapes)
-│   │   │   └── gardens/          # garden list / create
+│   │   │   ├── gardens/          # garden list / create
+│   │   │   └── home/             # home page
 │   │   └── shared/               # models shared across features
 │   ├── e2e/                      # Playwright E2E tests
 │   ├── angular.json
