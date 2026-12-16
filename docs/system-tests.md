@@ -27,8 +27,8 @@ listed here.
 | | |
 |---|---|
 | Precondition | Application is deployed. |
-| Steps | 1. Open the application URL in a browser. 2. Open `<URL>/api/health`. |
-| Expected result | 1. Garden list "My gardens" is shown, no error message. 2. `{"status":"ok"}`. |
+| Steps | 1. Open the application URL in a browser. 2. Click "Meinen Garten planen". 3. Open `<URL>/api/health`. |
+| Expected result | 1. The MyGarden home page appears. 2. The "My gardens" list opens at `/gardens` without errors. 3. The API returns `{"status":"ok"}`. |
 
 ### ST-02 – Create a garden
 
