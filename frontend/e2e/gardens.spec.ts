@@ -7,7 +7,7 @@ test('shows the garden list', async ({ page }) => {
   await expect(page.getByText('Could not reach the API')).toBeHidden();
 });
 
-test('creates a garden and opens it on the canvas', async ({ page }) => {
+test('creates a garden and opens it in the planner', async ({ page }) => {
   const name = `E2E garden ${Date.now()}`;
   await page.goto('/gardens');
 
@@ -19,9 +19,9 @@ test('creates a garden and opens it on the canvas', async ({ page }) => {
 
   await link.click();
 
-  await expect(page).toHaveURL(/\/gardens\/[0-9a-f-]{36}$/);
+  await expect(page).toHaveURL(/\/planner\/[0-9a-f-]{36}$/);
   await expect(page.getByRole('heading', { name })).toBeVisible();
-  await expect(page.locator('.canvas canvas').first()).toBeVisible();
+  await expect(page.locator('.canvas-content canvas').first()).toBeVisible();
 });
 
 test('unknown routes redirect to the homepage', async ({ page }) => {
