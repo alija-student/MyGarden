@@ -15,6 +15,13 @@ nach den Datenbank-Migrationen ein. Es gibt kein Importskript, das man von Hand 
 3. Die CI prüft bei jedem Push, ob alle Dateien gültig sind (`CatalogCsvTests`). Eine fehlerhafte
    Datei wird damit nicht ausgeliefert.
 
+## Zweite Kopie im Frontend
+
+Die Katalogseite (`/katalog`) liest die Pflanzen noch nicht über die API, sondern aus einer eigenen
+Kopie: `frontend/public/pflanzen.csv`. Wer `backend/tables/csv/pflanzen.csv` ändert, muss diese Kopie
+**ebenfalls ersetzen**, sonst zeigt die Katalogseite alte Daten. Das entfällt, sobald die Seite die
+[Katalog-API](catalogue-api.md) verwendet. Der Planer verwendet sie bereits.
+
 ## Woran eine Zeile erkannt wird
 
 | Datei | Tabelle | Schlüssel |
