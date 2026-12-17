@@ -41,8 +41,9 @@ flowchart TB
     Application["MyGarden.Application<br/>services, DTOs, repository interfaces"] --> Domain["MyGarden.Domain<br/>entities"]
 ```
 
-- **Domain** – entities (`Garden`, `Plant`, `PlantPlacement`), no dependencies.
-- **Application** – use-case logic and validation (`GardenService`), DTOs, and interfaces
+- **Domain** – entities (`Garden`, `PlantPlacement`, `GardenArea` and the catalogue: `Plant`,
+  `BulkMaterial`, `GardenObject`, `Hardscape`), no dependencies.
+- **Application** – use-case logic and validation (`GardenService`, `GardenPlanService`, `CatalogService`), DTOs, and interfaces
   such as `IGardenRepository`. Unit-tested without a database.
 - **Infrastructure** – implements the interfaces with EF Core.
 - **Api** – maps HTTP endpoints to services, configures dependency injection.
@@ -57,8 +58,16 @@ Base path: `/api`. Errors use RFC 9457 problem details.
 | GET | `/api/gardens` | All gardens, sorted by name | 200 |
 | GET | `/api/gardens/{id}` | One garden | 200, 404 |
 | POST | `/api/gardens` | Create a garden `{ name, widthCm, lengthCm }` | 201, 400 |
+| GET | `/api/gardens/{id}/plan` | Everything placed in a garden `{ plants, areas }` | 200, 404 |
+| PUT | `/api/gardens/{id}/plan` | Replace the whole plan of a garden | 204, 400, 404 |
+| GET | `/api/plants` | Plant catalogue | 200 |
+| GET | `/api/bulk-materials` | Gravel, sand, mulch, soil | 200 |
+| GET | `/api/garden-objects` | Raised beds, ponds, planters | 200 |
+| GET | `/api/hardscapes` | Walls, paving, edging | 200 |
 
-Planned: `PUT`/`DELETE` for gardens, `/api/plants`, `/api/gardens/{id}/placements`.
+The catalogue endpoints are read-only, see [catalogue-api.md](catalogue-api.md).
+Planned: `PUT`/`DELETE` for gardens. There are no user accounts yet, so every visitor can read and
+change all gardens.
 The OpenAPI document is available at `/openapi/v1.json` in development.
 
 ## Frontend structure
@@ -68,17 +77,32 @@ The OpenAPI document is available at `/openapi/v1.json` in development.
 | `core/` | API clients, HTTP interceptors |
 | `features/home/` | Home page with an introduction to MyGarden and links to the garden list |
 | `features/gardens/` | Garden list and creation form |
-| `features/canvas/` | Konva garden editor |
+| `features/canvas/` | First canvas prototype. No page links to it any more; replaced by `planner/` |
+| `katalog/` | Plant catalogue with search and filters |
+| `planner/` | Garden planner (Konva): place plants, draw areas, save the plan |
 | `shared/models/` | TypeScript interfaces matching the API DTOs |
 
-Routes: `/` (home page), `/gardens` (garden list), `/gardens/:id` (canvas).
+Routes:
+
+| Route | Page |
+|---|---|
+| `/` | Home page |
+| `/gardens` | Garden list |
+| `/katalog` | Plant catalogue |
+| `/planner/:id` | Planner with a saved garden, opened from the garden list |
+| `/planner` | Planner without a garden (10 × 10 m, cannot be saved) |
+| `/gardens/:id` | First canvas prototype, not linked |
+
+The planner reads its plants from `/api/plants`. The catalogue page still reads its own copy of the
+CSV file, see [catalogue-data.md](catalogue-data.md#zweite-kopie-im-frontend).
+
 In development, `ng serve` proxies `/api`
 to the backend; in containers, nginx does the same.
 
 ## Data model
 
-See [er-diagram.md](er-diagram.md). Sizes and positions are stored in centimetres; the canvas
-scales them to pixels so the garden fits the screen.
+See [er-diagram.md](er-diagram.md). Sizes and positions are stored in centimetres; the planner
+draws 1 m as 100 px at 100 % zoom. A plan is only stored when the user clicks "Speichern".
 
 ## Deployment
 

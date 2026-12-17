@@ -28,7 +28,7 @@ MyGarden/
 │   ├── src/
 │   │   ├── MyGarden.Api/            # Program.cs, endpoints, appsettings
 │   │   ├── MyGarden.Application/    # services, DTOs, repository interfaces
-│   │   ├── MyGarden.Domain/         # entities: Garden, Plant, PlantPlacement, catalogue
+│   │   ├── MyGarden.Domain/         # entities: Garden, PlantPlacement, GardenArea, catalogue
 │   │   └── MyGarden.Infrastructure/ # EF Core DbContext, migrations, repositories, CSV seeding
 │   ├── tables/
 │   │   ├── csv/                  # catalogue data (plants, materials), loaded on startup
@@ -44,9 +44,11 @@ MyGarden/
 │   ├── src/app/
 │   │   ├── core/                 # API client, interceptors
 │   │   ├── features/
-│   │   │   ├── canvas/           # Konva garden editor (Stage, Layer, Shapes)
+│   │   │   ├── canvas/           # first canvas prototype, replaced by planner/
 │   │   │   ├── gardens/          # garden list / create
 │   │   │   └── home/             # home page
+│   │   ├── katalog/              # plant catalogue with search and filters
+│   │   ├── planner/              # garden planner (Konva): plants, areas, saving
 │   │   └── shared/               # models shared across features
 │   ├── e2e/                      # Playwright E2E tests
 │   ├── angular.json

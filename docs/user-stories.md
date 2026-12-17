@@ -5,7 +5,7 @@ one issue per user story, label `user story`, and the sprint set in the project'
 *Iteration* field. Priorities and sprint assignment are suggestions – agree on them with
 the supervisor.
 
-Status: ✅ done · ⬜ open
+Status: ✅ done · 🟡 partly done · ⬜ open
 
 ## Epic: Gardens
 
@@ -21,9 +21,9 @@ Status: ✅ done · ⬜ open
 
 | ID | User story | Acceptance criteria | Prio | Status |
 |---|---|---|---|---|
-| US-10 | As a gardener I want to browse a catalogue of plants so that I can choose what to plant. | `GET /api/plants`; seed data with at least 15 common vegetables/herbs. | Must | ⬜ |
-| US-11 | As a gardener I want to see a plant's needs (spacing, height, sun, water) so that I know where it fits. | Detail view with all care data. | Must | ⬜ |
-| US-12 | As a gardener I want to search and filter plants (e.g. by sun) so that I find suitable ones quickly. | Search by name, filter by sun and water. | Could | ⬜ |
+| US-10 | As a gardener I want to browse a catalogue of plants so that I can choose what to plant. | `GET /api/plants`; seed data with at least 15 common vegetables/herbs. | Must | ✅ |
+| US-11 | As a gardener I want to see a plant's needs (spacing, height, sun, water) so that I know where it fits. | Detail view with all care data. | Must | 🟡 (no water data in the catalogue) |
+| US-12 | As a gardener I want to search and filter plants (e.g. by sun) so that I find suitable ones quickly. | Search by name, filter by sun and water. | Could | 🟡 (no water data in the catalogue) |
 | US-13 | As an administrator I want to add and edit plants so that the catalogue grows. | CRUD endpoints + form; deleting a placed plant is blocked. | Could | ⬜ |
 
 ## Epic: Garden editor (canvas)
@@ -31,10 +31,11 @@ Status: ✅ done · ⬜ open
 | ID | User story | Acceptance criteria | Prio | Status |
 |---|---|---|---|---|
 | US-20 | As a gardener I want to see my garden to scale with a grid so that I can judge distances. | Canvas scaled to screen width, 50 cm grid. | Must | ✅ |
-| US-21 | As a gardener I want to drag a plant from the catalogue onto my garden. | Placement saved in cm; survives a reload. | Must | ⬜ |
-| US-22 | As a gardener I want to move and remove placed plants. | Drag saves the new position; remove via button/context menu. | Must | ⬜ |
+| US-21 | As a gardener I want to drag a plant from the catalogue onto my garden. | Placement saved in cm; survives a reload. | Must | ✅ (placed by click, stored with "Speichern") |
+| US-22 | As a gardener I want to move and remove placed plants. | Drag saves the new position; remove via button/context menu. | Must | ✅ (stored with "Speichern") |
 | US-23 | As a gardener I want to be warned when plants are too close so that they have room to grow. | Circles show spacing; overlapping plants are highlighted with a reason. | Should | ⬜ |
-| US-24 | As a gardener I want to zoom and pan in large gardens. | Mouse wheel zoom, drag to pan. | Could | ⬜ |
+| US-24 | As a gardener I want to zoom and pan in large gardens. | Mouse wheel zoom, drag to pan. | Could | 🟡 (zoom buttons and scrolling) |
+| US-25 | As a gardener I want to draw areas such as lawn, beds or a pool so that I can structure my garden. | Rectangle, circle and polygon; type can be changed; areas survive a reload. | Must | ✅ |
 
 ## Epic: Operations
 
