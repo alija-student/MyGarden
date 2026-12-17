@@ -66,11 +66,13 @@ The OpenAPI document is available at `/openapi/v1.json` in development.
 | Folder | Content |
 |---|---|
 | `core/` | API clients, HTTP interceptors |
+| `features/home/` | Home page with an introduction to MyGarden and links to the garden list |
 | `features/gardens/` | Garden list and creation form |
 | `features/canvas/` | Konva garden editor |
 | `shared/models/` | TypeScript interfaces matching the API DTOs |
 
-Routes: `/` (garden list), `/gardens/:id` (canvas). In development, `ng serve` proxies `/api`
+Routes: `/` (home page), `/gardens` (garden list), `/gardens/:id` (canvas).
+In development, `ng serve` proxies `/api`
 to the backend; in containers, nginx does the same.
 
 ## Data model

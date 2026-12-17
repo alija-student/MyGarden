@@ -87,7 +87,8 @@ classDiagram
 ```mermaid
 flowchart TB
     App["App<br/>(header + router outlet)"]
-    App --> GardenList["GardenList<br/>route /"]
+    App --> Home["Home<br/>route /"]
+    App --> GardenList["GardenList<br/>route /gardens"]
     App --> GardenCanvas["GardenCanvas<br/>route /gardens/:id"]
     GardenList --> GardenApi
     GardenCanvas --> GardenApi

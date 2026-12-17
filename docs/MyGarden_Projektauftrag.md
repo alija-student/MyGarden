@@ -13,7 +13,7 @@ Für die Umsetzung des Schulprojekts werden die folgenden Rollen und Zuständigk
 ### 2.1 Projektleitung
 * **Projektleiter/in:** [Albin Kraml]
   * Hauptverantwortlich für die Meilensteinplanung und Koordination.
-  * Zentraler Ansprechpartner für den Auftraggeber (Albin Kraml).
+  * Zentraler Ansprechpartner für den Auftraggeber David Klewein.
 
 ### 2.2 Entwicklungsteam
 * **Frontend-Entwickler/in (Angular & Konva.js):** [Albin Kraml, Saif Abdulqader]
