@@ -150,7 +150,7 @@ input:focus, select:focus {
 .plant-card {
   min-width: 0;
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  /* BILDER: grid-template-columns: 160px minmax(0, 1fr); */
   align-items: start;
   gap: 1.1rem;
   padding: 1.4rem;
@@ -268,6 +268,7 @@ dd { margin: 0; color: #526457; text-align: right; font-size: .82rem; line-heigh
   .filters { padding: 1rem; margin-bottom: 1.75rem; }
   .filter-grid, .plant-grid { grid-template-columns: 1fr; }
   .plant-grid { gap: .9rem; }
-  .plant-card { padding: 1rem; grid-template-columns: 112px minmax(0, 1fr); gap: .85rem; }
+  .plant-card { padding: 1rem; gap: .85rem; }
+  /* BILDER: .plant-card { grid-template-columns: 112px minmax(0, 1fr); } */
   .plant-image { width: 112px; height: 112px; }
 }

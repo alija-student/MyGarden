@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 interface Pflanze {
@@ -32,9 +32,10 @@ type FilterKey = 'pflanzentyp' | 'standort' | 'boden' | 'bluetenfarbe' |
 export class KatalogComponent implements OnInit {
   private readonly http = inject(HttpClient);
 
-  pflanzen: Pflanze[] = [];
-  geladen = false;
-  ladeFehler = '';
+  // Signals, weil die App ohne zone.js läuft: nur so merkt Angular, dass die CSV geladen ist.
+  readonly pflanzen = signal<Pflanze[]>([]);
+  readonly geladen = signal(false);
+  readonly ladeFehler = signal('');
   suchtext = '';
 
   filter: Record<FilterKey, string> = {
@@ -63,19 +64,19 @@ export class KatalogComponent implements OnInit {
     // Ein einziger HTTP-Aufruf beim Öffnen der Katalogseite.
     this.http.get('/pflanzen.csv', { responseType: 'text' }).subscribe({
       next: csv => {
-        this.pflanzen = this.parseCsv(csv);
-        this.geladen = true;
+        this.pflanzen.set(this.parseCsv(csv));
+        this.geladen.set(true);
       },
       error: () => {
-        this.ladeFehler = 'Die Datei /pflanzen.csv konnte nicht geladen werden.';
-        this.geladen = true;
+        this.ladeFehler.set('Die Datei /pflanzen.csv konnte nicht geladen werden.');
+        this.geladen.set(true);
       }
     });
   }
 
   get gefiltertePflanzen(): Pflanze[] {
     const q = this.suchtext.trim().toLocaleLowerCase('de');
-    return this.pflanzen.filter(p => {
+    return this.pflanzen().filter(p => {
       const passtText = !q || [
         p.deutschername,
         p.lateinischername
@@ -99,7 +100,7 @@ export class KatalogComponent implements OnInit {
   }
 
   optionen(key: FilterKey): string[] {
-    return [...new Set(this.pflanzen.map(p => p[key]).filter(Boolean))]
+    return [...new Set(this.pflanzen().map(p => p[key]).filter(Boolean))]
       .sort((a, b) => a.localeCompare(b, 'de'));
   }
 

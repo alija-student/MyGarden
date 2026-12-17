@@ -5,9 +5,9 @@
       <h1>Pflanzenkatalog</h1>
       <p class="intro">Pflanzen entdecken und nach Eigenschaften filtern.</p>
     </div>
-    <div class="count" *ngIf="geladen">
+    <div class="count" *ngIf="geladen()">
       <strong>{{ gefiltertePflanzen.length }}</strong>
-      <span>von {{ pflanzen.length }} Pflanzen</span>
+      <span>von {{ pflanzen().length }} Pflanzen</span>
     </div>
   </header>
 
@@ -33,14 +33,17 @@
     <button class="reset" type="button" (click)="zuruecksetzen()">Filter zurücksetzen</button>
   </section>
 
-  <p class="message" *ngIf="!geladen">Pflanzenkatalog wird geladen …</p>
-  <p class="message error" *ngIf="ladeFehler">{{ ladeFehler }}</p>
-  <p class="message" *ngIf="geladen && !ladeFehler && gefiltertePflanzen.length === 0">
+  <p class="message" *ngIf="!geladen()">Pflanzenkatalog wird geladen …</p>
+  <p class="message error" *ngIf="ladeFehler()">{{ ladeFehler() }}</p>
+  <p class="message" *ngIf="geladen() && !ladeFehler() && gefiltertePflanzen.length === 0">
     Keine Pflanzen gefunden. Passe die Suche oder Filter an.
   </p>
 
-  <section class="plant-grid" *ngIf="geladen && !ladeFehler">
+  <section class="plant-grid" *ngIf="geladen() && !ladeFehler()">
     <article class="plant-card" *ngFor="let p of gefiltertePflanzen">
+      <!-- BILDER: ausgeblendet, bis jede Pflanze ein Bild hat.
+           Zum Einschalten diesen Kommentar und die zwei mit "BILDER" markierten
+           Kommentare in katalog.component.css entfernen.
       <img
         class="plant-image"
         [src]="bildUrl(p)"
@@ -49,6 +52,7 @@
         height="160"
         loading="lazy"
         (error)="bildNichtGefunden($event)">
+      -->
 
       <div class="plant-content">
       <div class="card-top">
