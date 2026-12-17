@@ -1,13 +1,16 @@
+using System.Text.Json.Serialization;
 using MyGarden.Application;
+using MyGarden.Application.Catalog;
 using MyGarden.Application.Gardens;
 using MyGarden.Infrastructure;
-using Microsoft.Extensions.FileProviders;
-using System.IO;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
+// Send enums as text ("FullSun" instead of 0), so the frontend does not depend on their order.
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -29,32 +32,16 @@ if (app.Environment.IsDevelopment())
 
 app.UseExceptionHandler();
 
-// Static images from backend/images
-var imagesPath = Path.GetFullPath(
-    Path.Combine(app.Environment.ContentRootPath, "../../images"));
-
-if (Directory.Exists(imagesPath))
-{
-    app.UseStaticFiles(new StaticFileOptions
-    {
-        FileProvider = new PhysicalFileProvider(imagesPath),
-        RequestPath = "/images"
-    });
-}
-
 var api = app.MapGroup("/api");
 
 api.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 var gardens = api.MapGroup("/gardens");
 
-gardens.MapGet("/", (IGardenService service, CancellationToken ct) =>
-    service.GetAllAsync(ct));
+gardens.MapGet("/", (IGardenService service, CancellationToken ct) => service.GetAllAsync(ct));
 
 gardens.MapGet("/{id:guid}", async (Guid id, IGardenService service, CancellationToken ct) =>
-    await service.GetByIdAsync(id, ct) is { } garden
-        ? Results.Ok(garden)
-        : Results.NotFound());
+    await service.GetByIdAsync(id, ct) is { } garden ? Results.Ok(garden) : Results.NotFound());
 
 gardens.MapPost("/", async (CreateGardenRequest request, IGardenService service, CancellationToken ct) =>
 {
@@ -65,9 +52,17 @@ gardens.MapPost("/", async (CreateGardenRequest request, IGardenService service,
     }
     catch (ArgumentException ex)
     {
-        return Results.ValidationProblem(
-            new Dictionary<string, string[]> { ["request"] = [ex.Message] });
+        return Results.ValidationProblem(new Dictionary<string, string[]> { ["request"] = [ex.Message] });
     }
 });
 
+// Catalogue (read-only, filled from backend/tables/csv on startup)
+api.MapGet("/plants", (ICatalogService service, CancellationToken ct) => service.GetPlantsAsync(ct));
+api.MapGet("/bulk-materials", (ICatalogService service, CancellationToken ct) => service.GetBulkMaterialsAsync(ct));
+api.MapGet("/garden-objects", (ICatalogService service, CancellationToken ct) => service.GetGardenObjectsAsync(ct));
+api.MapGet("/hardscapes", (ICatalogService service, CancellationToken ct) => service.GetHardscapesAsync(ct));
+
 app.Run();
+
+// Exposes Program to WebApplicationFactory in the integration tests
+public partial class Program;

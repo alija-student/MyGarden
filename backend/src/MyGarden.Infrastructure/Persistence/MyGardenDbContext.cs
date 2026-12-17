@@ -11,7 +11,6 @@ public class MyGardenDbContext(DbContextOptions<MyGardenDbContext> options) : Db
     public DbSet<BulkMaterial> BulkMaterials => Set<BulkMaterial>();
     public DbSet<GardenObject> GardenObjects => Set<GardenObject>();
     public DbSet<Hardscape> Hardscapes => Set<Hardscape>();
-    public DbSet<Bed> Beds => Set<Bed>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

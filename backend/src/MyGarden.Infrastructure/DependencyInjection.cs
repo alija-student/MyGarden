@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using MyGarden.Application.Catalog;
 using MyGarden.Application.Gardens;
 using MyGarden.Infrastructure.Persistence;
 using MyGarden.Infrastructure.Repositories;
@@ -18,6 +19,7 @@ public static class DependencyInjection
 
         services.AddDbContext<MyGardenDbContext>(options => options.UseNpgsql(connectionString));
         services.AddScoped<IGardenRepository, GardenRepository>();
+        services.AddScoped<ICatalogRepository, CatalogRepository>();
         return services;
     }
 

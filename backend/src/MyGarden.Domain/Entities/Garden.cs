@@ -10,5 +10,4 @@ public class Garden
     public DateTimeOffset CreatedAt { get; set; }
 
     public List<PlantPlacement> Placements { get; set; } = [];
-    public List<Bed> Beds { get; set; } = [];
 }
