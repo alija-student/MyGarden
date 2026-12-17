@@ -8,6 +8,7 @@ public class MyGardenDbContext(DbContextOptions<MyGardenDbContext> options) : Db
     public DbSet<Garden> Gardens => Set<Garden>();
     public DbSet<Plant> Plants => Set<Plant>();
     public DbSet<PlantPlacement> PlantPlacements => Set<PlantPlacement>();
+    public DbSet<GardenArea> GardenAreas => Set<GardenArea>();
     public DbSet<BulkMaterial> BulkMaterials => Set<BulkMaterial>();
     public DbSet<GardenObject> GardenObjects => Set<GardenObject>();
     public DbSet<Hardscape> Hardscapes => Set<Hardscape>();

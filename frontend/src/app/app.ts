@@ -15,6 +15,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
           ariaCurrentWhenActive="page">Startseite</a>
         <a routerLink="/gardens" routerLinkActive="active" ariaCurrentWhenActive="page">Meine Gärten</a>
+        <a routerLink="/katalog" routerLinkActive="active" ariaCurrentWhenActive="page">Katalog</a>
       </nav>
       <a class="button header-cta" routerLink="/gardens">Garten planen</a>
     </header>

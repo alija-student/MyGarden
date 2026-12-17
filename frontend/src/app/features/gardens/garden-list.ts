@@ -17,7 +17,7 @@ import { Garden } from '../../shared/models/garden';
     <ul>
       @for (garden of gardens(); track garden.id) {
         <li>
-          <a [routerLink]="['/gardens', garden.id]">{{ garden.name }}</a>
+          <a [routerLink]="['/planner', garden.id]">{{ garden.name }}</a>
           ({{ garden.widthCm / 100 }} m × {{ garden.lengthCm / 100 }} m)
         </li>
       } @empty {

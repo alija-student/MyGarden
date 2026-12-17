@@ -13,5 +13,9 @@ public class GardenConfiguration : IEntityTypeConfiguration<Garden>
             .WithOne()
             .HasForeignKey(p => p.GardenId)
             .OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(g => g.Areas)
+            .WithOne()
+            .HasForeignKey(a => a.GardenId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

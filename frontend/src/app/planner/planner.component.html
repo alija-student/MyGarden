@@ -1,0 +1,595 @@
+<div class="planner">
+
+  <!-- HEADER -->
+  <!-- Eigener Header entfernt: die gemeinsame Navigation aus app.ts steht auf jeder Seite. -->
+
+  <!-- HAUPTBEREICH -->
+  <main class="planner-layout">
+
+    <!-- LINKE SEITENLEISTE -->
+    <aside class="object-panel">
+
+      <!-- PROJEKT -->
+      <section class="panel-section">
+        <h2 class="panel-heading">Projekt</h2>
+
+        <div class="project-actions">
+          <button type="button" disabled>
+            <span>📂</span>
+            Laden
+          </button>
+
+          <button type="button" [disabled]="!kannSpeichern" (click)="speichern()">
+            <span>💾</span>
+            Speichern
+          </button>
+
+          <button type="button" disabled>
+            <span>📋</span>
+            Objektliste erstellen
+          </button>
+        </div>
+
+        @if (speicherStatus) {
+          <p class="save-status" role="status">{{ speicherStatus }}</p>
+        }
+      </section>
+
+      <hr class="panel-divider">
+
+      <!-- ZOOM -->
+      <section class="zoom-section">
+        <h2 class="panel-heading">Zoom</h2>
+
+        <div class="zoom-controls">
+          <button
+            type="button"
+            (click)="zoomOut()"
+            title="Verkleinern">
+            −
+          </button>
+
+          <span class="zoom-value">
+            {{ formatZoom }}
+          </span>
+
+          <button
+            type="button"
+            (click)="zoomIn()"
+            title="Vergrößern">
+            +
+          </button>
+
+          <button
+            type="button"
+            (click)="zoomZuruecksetzen()"
+            title="Zoom zurücksetzen">
+            ↺
+          </button>
+        </div>
+      </section>
+
+      <hr class="panel-divider">
+
+      <!-- GESTALTUNG -->
+      <section class="panel-section">
+        <h2 class="panel-heading">Gestaltung</h2>
+
+        <!-- OBJEKTE -->
+        <details class="design-category" open>
+          <summary class="design-category-header">
+            <span>Objekte</span>
+            <span>⌄</span>
+          </summary>
+
+          <div class="design-category-content">
+
+            <!-- OBJEKTE BEARBEITEN -->
+            <div>
+              <h3 class="submenu-heading">Bearbeiten</h3>
+
+              <div class="submenu-actions">
+                <button type="button" disabled>
+                  Verschieben
+                </button>
+
+                <button type="button" disabled>
+                  Duplizieren
+                </button>
+
+                <button type="button" disabled>
+                  Fixieren
+                </button>
+              </div>
+            </div>
+
+            <!-- OBJEKTKATEGORIEN -->
+            <div>
+              <h3 class="submenu-heading">Objekt auswählen</h3>
+
+              <div class="category-list">
+                <button
+                  type="button"
+                  [class.active]="aktiveKategorie === 'Pflanzen'"
+                  (click)="waehleKategorie('Pflanzen')">
+                  Pflanzen
+                </button>
+
+                <button
+                  type="button"
+                  [class.active]="aktiveKategorie === 'Mauern & Flächen'"
+                  (click)="waehleKategorie('Mauern & Flächen')">
+                  Mauern & Flächen
+                </button>
+
+                <button
+                  type="button"
+                  [class.active]="aktiveKategorie === 'Schüttgut & Substrate'"
+                  (click)="waehleKategorie('Schüttgut & Substrate')">
+                  Schüttgut & Substrate
+                </button>
+
+                <button
+                  type="button"
+                  [class.active]="aktiveKategorie === 'Zier- & Nutzobjekte'"
+                  (click)="waehleKategorie('Zier- & Nutzobjekte')">
+                  Zier- & Nutzobjekte
+                </button>
+              </div>
+            </div>
+
+            <!-- PFLANZENKATALOG -->
+            @if (aktiveKategorie === 'Pflanzen') {
+              <div class="object-selection">
+
+                <h3 class="submenu-heading">Pflanzengruppe</h3>
+
+                <select
+                  id="plantGroup"
+                  name="plantGroup"
+                  [(ngModel)]="aktiveGruppe"
+                  (ngModelChange)="waehleGruppe($event)">
+
+                  @for (gruppe of pflanzenGruppen; track gruppe) {
+                    <option [value]="gruppe">
+                      {{ gruppe }}
+                    </option>
+                  }
+                </select>
+
+                <div class="selection-heading">
+                  <span>Pflanzen</span>
+                  <span class="result-count">
+                    {{ gefiltertePflanzen.length }}
+                  </span>
+                </div>
+
+                <input
+                  class="plant-search"
+                  type="search"
+                  name="pflanzensuche"
+                  [(ngModel)]="suchtext"
+                  placeholder="Pflanze suchen ...">
+
+                @if (!geladen) {
+                  <p class="message">
+                    Pflanzen werden geladen ...
+                  </p>
+                }
+
+                @if (ladeFehler) {
+                  <p class="error">
+                    {{ ladeFehler }}
+                  </p>
+                }
+
+                @if (geladen && gefiltertePflanzen.length === 0) {
+                  <p class="message">
+                    Keine Pflanzen gefunden.
+                  </p>
+                }
+
+                <div class="plant-list">
+                  @for (
+                    pflanze of gefiltertePflanzen;
+                    track pflanze.id
+                  ) {
+                    <button
+                      type="button"
+                      class="plant-card"
+                      [class.selected]="aktivePflanze === pflanze"
+                      (click)="auswahlPflanze(pflanze)">
+
+                      <img
+                        [src]="'/images/plants/' + pflanze.lateinischername + '.webp'"
+                        [alt]="pflanze.deutschername"
+                        loading="lazy">
+
+                      <span class="plant-card-info">
+                        <strong>
+                          {{ pflanze.deutschername || pflanze.lateinischername }}
+                        </strong>
+
+                        <span>
+                          {{ pflanze.lateinischername }}
+                        </span>
+
+                        <span>
+                          Breite: {{ pflanze.wuchsbreite }} m
+                        </span>
+                      </span>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- WEITERE OBJEKTE -->
+            @if (
+              aktiveKategorie === 'Mauern & Flächen' ||
+              aktiveKategorie === 'Schüttgut & Substrate' ||
+              aktiveKategorie === 'Zier- & Nutzobjekte'
+            ) {
+              <div class="object-selection">
+
+                <h3 class="submenu-heading">Objektgruppe</h3>
+
+                <select name="objektgruppe">
+                  @for (
+                    gruppe of weitereGruppen[aktiveKategorie] ?? [];
+                    track gruppe
+                  ) {
+                    <option [value]="gruppe">
+                      {{ gruppe }}
+                    </option>
+                  }
+                </select>
+
+                <p class="message">
+                  Dieser Katalog wird im nächsten Ausbauschritt
+                  mit den entsprechenden Objekten verbunden.
+                </p>
+              </div>
+            }
+
+          </div>
+        </details>
+
+        <!-- FLÄCHEN -->
+        <details class="design-category">
+          <summary class="design-category-header">
+            <span>Flächen</span>
+            <span>⌄</span>
+          </summary>
+
+          <div class="design-category-content">
+
+            <!-- FORM AUSWÄHLEN -->
+            <div>
+              <h3 class="submenu-heading">Form auswählen</h3>
+
+              <div class="submenu-actions">
+
+                <button
+                  type="button"
+                  [class.active]="flaechenWerkzeug === 'rechteck'"
+                  (click)="aktiviereFlaechenWerkzeug('rechteck')">
+                  Rechteck
+                </button>
+
+                <button
+                  type="button"
+                  [class.active]="flaechenWerkzeug === 'kreis'"
+                  (click)="aktiviereFlaechenWerkzeug('kreis')">
+                  Kreis
+                </button>
+
+                <button
+                  type="button"
+                  [class.active]="flaechenWerkzeug === 'polygon'"
+                  (click)="aktiviereFlaechenWerkzeug('polygon')">
+                  Polygon
+                </button>
+
+              </div>
+            </div>
+
+            <!-- RECHTECK -->
+            @if (flaechenWerkzeug === 'rechteck') {
+              <div class="area-settings">
+
+                <h3 class="submenu-heading">Rechteck erstellen</h3>
+
+                <p>
+                  Ziehe mit der Maus ein Rechteck auf oder klicke
+                  in den Garten, um die linke obere Ecke festzulegen.
+                  Anschließend kannst du die Maße eingeben.
+                </p>
+
+                @if (drawingStart) {
+                  <div class="area-coordinate">
+                    Startpunkt:
+                    {{ drawingStart.x | number:'1.2-2' }} m /
+                    {{ drawingStart.y | number:'1.2-2' }} m
+                  </div>
+                }
+
+                <label for="flaechenBreite">Breite (m)</label>
+
+                <input
+                  id="flaechenBreite"
+                  name="flaechenBreite"
+                  type="number"
+                  min="0.1"
+                  step="0.1"
+                  [(ngModel)]="flaechenBreite"
+                  (ngModelChange)="zeichneObjekte()">
+
+                <label for="flaechenHoehe">Länge (m)</label>
+
+                <input
+                  id="flaechenHoehe"
+                  name="flaechenHoehe"
+                  type="number"
+                  min="0.1"
+                  step="0.1"
+                  [(ngModel)]="flaechenHoehe"
+                  (ngModelChange)="zeichneObjekte()">
+
+                <button
+                  type="button"
+                  [disabled]="!kannFlaecheErstellen"
+                  (click)="erstelleFlaeche()">
+                  Fläche erstellen
+                </button>
+
+              </div>
+            }
+
+            <!-- KREIS -->
+            @if (flaechenWerkzeug === 'kreis') {
+              <div class="area-settings">
+
+                <h3 class="submenu-heading">Kreis erstellen</h3>
+
+                <p>
+                  Ziehe mit der Maus einen Kreis auf oder klicke
+                  in den Garten, um den Mittelpunkt festzulegen.
+                  Anschließend kannst du den Radius eingeben.
+                </p>
+
+                @if (drawingStart) {
+                  <div class="area-coordinate">
+                    Mittelpunkt:
+                    {{ drawingStart.x | number:'1.2-2' }} m /
+                    {{ drawingStart.y | number:'1.2-2' }} m
+                  </div>
+                }
+
+                <label for="flaechenRadius">Radius (m)</label>
+
+                <input
+                  id="flaechenRadius"
+                  name="flaechenRadius"
+                  type="number"
+                  min="0.1"
+                  step="0.1"
+                  [(ngModel)]="flaechenRadius"
+                  (ngModelChange)="zeichneObjekte()">
+
+                <button
+                  type="button"
+                  [disabled]="!kannFlaecheErstellen"
+                  (click)="erstelleFlaeche()">
+                  Kreis erstellen
+                </button>
+
+              </div>
+            }
+
+            <!-- POLYGON -->
+            @if (flaechenWerkzeug === 'polygon') {
+              <div class="area-settings">
+
+                <h3 class="submenu-heading">Polygon zeichnen</h3>
+
+                <p>
+                  Setze die Eckpunkte mit einzelnen Mausklicks.
+                  Mit einem Doppelklick schließt du das Polygon ab.
+                  Mindestens drei Eckpunkte sind erforderlich.
+                </p>
+
+                <div class="area-coordinate">
+                  Eckpunkte: {{ polygonPoints.length }}
+                </div>
+
+              </div>
+            }
+
+            <!-- ABBRECHEN -->
+            @if (flaechenWerkzeug) {
+              <button
+                type="button"
+                (click)="abbrechenFlaechenWerkzeug()">
+                Abbrechen
+              </button>
+            }
+
+            <!-- FLÄCHENKATEGORIEN -->
+            <div>
+              <h3 class="submenu-heading">Flächen auswählen</h3>
+
+              <div class="category-list">
+                <button type="button" disabled>
+                  Beete
+                </button>
+
+                <button type="button" disabled>
+                  Teich & Pool
+                </button>
+
+                <button type="button" disabled>
+                  Rasen
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </details>
+
+      </section>
+
+      <!-- AUSGEWÄHLTE FLÄCHE -->
+      @if (selectedArea; as flaeche) {
+        <div class="selected-object selected-area">
+
+          <h3>Fläche ausgewählt</h3>
+
+          <button
+            type="button"
+            (click)="flaecheBearbeiten = !flaecheBearbeiten">
+            {{ flaecheBearbeiten ? 'Bearbeitung schließen' : 'Fläche bearbeiten' }}
+          </button>
+
+          @if (flaecheBearbeiten) {
+
+            <div class="area-settings">
+
+              <h3>Flächeneigenschaften</h3>
+
+              <label for="flaechenart">Flächenart</label>
+
+              <select
+                id="flaechenart"
+                name="flaechenart"
+                [ngModel]="flaeche.flaechenart"
+                (ngModelChange)="aendereFlaechenart($event)">
+
+                @for (art of flaechenArten; track art.value) {
+                  <option [value]="art.value">
+                    {{ art.label }}
+                  </option>
+                }
+
+              </select>
+
+              <h4>Abmessungen</h4>
+
+              @if (flaeche.typ === 'rechteck') {
+                <p>Breite: {{ flaeche.breite | number:'1.2-2' }} m</p>
+                <p>Länge: {{ flaeche.hoehe | number:'1.2-2' }} m</p>
+              }
+
+              @if (flaeche.typ === 'kreis') {
+                <p>Radius: {{ flaeche.radius | number:'1.2-2' }} m</p>
+                <p>
+                  Durchmesser:
+                  {{ (flaeche.radius ?? 0) * 2 | number:'1.2-2' }} m
+                </p>
+              }
+
+              @if (flaeche.typ === 'polygon') {
+                <p>Eckpunkte: {{ flaeche.punkte?.length ?? 0 }}</p>
+              }
+
+              <button
+                type="button"
+                (click)="loescheAuswahl()">
+                Fläche löschen
+              </button>
+
+            </div>
+          }
+
+        </div>
+      }
+
+      <!-- AKTIVE PLATZIERUNG -->
+      @if (aktivePflanze) {
+        <div class="placement-hint">
+          <span class="placement-dot"></span>
+
+          <div>
+            <strong>Platzierung aktiv</strong>
+            <small>
+              {{ aktivePflanze.deutschername }}
+            </small>
+          </div>
+        </div>
+      }
+
+      <!-- AUSGEWÄHLTES OBJEKT -->
+      @if (selectedObject; as objekt) {
+        <div class="selected-object">
+
+          <h3>Ausgewähltes Objekt</h3>
+
+          <strong>
+            {{ objekt.pflanze.deutschername ||
+               objekt.pflanze.lateinischername }}
+          </strong>
+
+          <p>
+            Position:
+            {{ objekt.x | number:'1.2-2' }} m /
+            {{ objekt.y | number:'1.2-2' }} m
+          </p>
+
+          <button
+            type="button"
+            (click)="loescheAuswahl()">
+            Objekt löschen
+          </button>
+
+        </div>
+      }
+
+    </aside>
+
+    <!-- PLANUNGSFLÄCHE -->
+    <section class="workspace">
+
+      <!-- WERKZEUGLEISTE -->
+      <div class="workspace-toolbar">
+        <h2>{{ gartenFehler || gartenName || 'Gartenfläche' }}</h2>
+
+        <span class="zoom-value">
+          {{ GARDEN_WIDTH }} × {{ GARDEN_HEIGHT }} m
+        </span>
+      </div>
+
+      <!-- KONVA ZEICHENFLÄCHE -->
+      <div
+        class="canvas-viewport"
+        [class.placing]="!!aktivePflanze"
+        #canvasViewport>
+
+        <div
+          class="canvas-content"
+          #stageContainer>
+        </div>
+
+      </div>
+
+      <!-- STATUSLEISTE -->
+      <div class="workspace-footer">
+
+        <span>
+          <strong>{{ platzierteObjekte.length }}</strong>
+          platzierte Objekte
+        </span>
+
+        <span>
+          100 px = 1 m
+        </span>
+
+        <span>
+          {{ formatZoom }} Zoom
+        </span>
+
+      </div>
+
+    </section>
+
+  </main>
+</div>
