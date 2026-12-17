@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   OnDestroy,
@@ -10,22 +10,21 @@ import {
   inject
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { CatalogApi } from '../core/api/catalog-api';
+import { GardenApi } from '../core/api/garden-api';
+import { Plant, PlantType } from '../shared/models/catalog';
+import { AreaKind, AreaShape, GardenPlan } from '../shared/models/garden-plan';
 import Konva from 'konva';
 
 interface Pflanze {
+  id: string;
   lateinischername: string;
   pflanzentyp: string;
   deutschername: string;
-  wuchshoehe: number;
+  /** in Metern */
   wuchsbreite: number;
-  bluetenfarbe: string;
-  bluetezeit: string;
-  immergruen: string;
-  standort: string;
-  boden: string;
-  preis: number;
-  heimat: string;
-  insektenfreundlich: string;
 }
 
 interface GartenObjekt {
@@ -62,6 +61,44 @@ interface GartenFlaeche {
   punkte?: GartenPunkt[];
 }
 
+// Die API verwendet englische Begriffe, der Planer deutsche.
+const PFLANZENTYPEN: Record<PlantType, string> = {
+  DeciduousTree: 'Laubgehölz',
+  Conifer: 'Nadelgehölz',
+  Shrub: 'Sträucher',
+  HedgePlant: 'Heckenpflanzen',
+  Rose: 'Rosen',
+  FloweringPlant: 'Blütenpflanzen',
+  Grass: 'Gräser',
+  Fern: 'Farne',
+  GroundCover: 'Bodendecker',
+  Climber: 'Kletterpflanzen',
+  Herb: 'Kräuter',
+  BogPlant: 'Sumpfpflanzen'
+};
+
+const FORMEN: Record<FlaechenTyp, AreaShape> = {
+  rechteck: 'Rectangle',
+  kreis: 'Circle',
+  polygon: 'Polygon'
+};
+
+const ARTEN: Record<FlaechenArt, AreaKind> = {
+  rasen: 'Lawn',
+  beet: 'Bed',
+  pool: 'Pool',
+  teich: 'Pond',
+  terrasse: 'Terrace',
+  weg: 'Path'
+};
+
+function schluessel<K extends string, V>(tabelle: Record<K, V>, wert: V): K {
+  return (Object.keys(tabelle) as K[]).find(k => tabelle[k] === wert)!;
+}
+
+// Der Planer rechnet in Metern, die Datenbank in Zentimetern (auf 1 mm gerundet).
+const inCm = (meter: number): number => Math.round(meter * 1000) / 10;
+
 @Component({
   selector: 'app-planner',
   standalone: true,
@@ -71,7 +108,10 @@ interface GartenFlaeche {
 })
 export class PlannerComponent implements OnInit, AfterViewInit, OnDestroy {
 
-  private http = inject(HttpClient);
+  private catalogApi = inject(CatalogApi);
+  private gardenApi = inject(GardenApi);
+  private route = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
 
   @ViewChild('canvasViewport')
   canvasViewport!: ElementRef<HTMLDivElement>;
@@ -80,8 +120,37 @@ export class PlannerComponent implements OnInit, AfterViewInit, OnDestroy {
   stageContainer!: ElementRef<HTMLDivElement>;
 
   readonly SCALE = 100;
-  readonly GARDEN_WIDTH = 10;
-  readonly GARDEN_HEIGHT = 10;
+  // Standardgröße in Metern; bei /planner/:id kommt sie vom gespeicherten Garten.
+  GARDEN_WIDTH = 10;
+  GARDEN_HEIGHT = 10;
+  gartenName = '';
+  gartenFehler = '';
+
+  private gartenId: string | null = null;
+  // Zuletzt gespeicherter Stand. null, solange kein Plan geladen ist: dann ist Speichern gesperrt,
+  // sonst könnte ein leerer Plan den gespeicherten überschreiben.
+  private gespeicherterPlan: string | null = null;
+  speichert = false;
+  speicherFehler = '';
+
+  get kannSpeichern(): boolean {
+    return this.gespeicherterPlan !== null && !this.speichert;
+  }
+
+  get speicherStatus(): string {
+    if (this.speicherFehler) {
+      return this.speicherFehler;
+    }
+    if (this.speichert) {
+      return 'Wird gespeichert ...';
+    }
+    if (this.gespeicherterPlan === null) {
+      return this.gartenId ? '' : 'Öffne einen Garten über „Meine Gärten“, um ihn zu speichern.';
+    }
+    return JSON.stringify(this.erstellePlan()) === this.gespeicherterPlan
+      ? 'Alles gespeichert'
+      : 'Nicht gespeicherte Änderungen';
+  }
 
   zoom = 1;
 
@@ -269,7 +338,101 @@ export class PlannerComponent implements OnInit, AfterViewInit, OnDestroy {
   private resizeObserver?: ResizeObserver;
 
   ngOnInit(): void {
+    this.gartenId = this.route.snapshot.paramMap.get('id');
     this.ladePflanzen();
+  }
+
+  // =====================================================
+  // GARTEN LADEN UND SPEICHERN
+  // =====================================================
+
+  // Lädt Name, Größe und den gespeicherten Plan. Braucht die Pflanzen, um sie zuzuordnen.
+  private ladeGarten(id: string): void {
+    forkJoin({
+      garten: this.gardenApi.get(id),
+      plan: this.gardenApi.getPlan(id)
+    }).subscribe({
+      next: ({ garten, plan }) => {
+        this.gartenName = garten.name;
+        this.GARDEN_WIDTH = garten.widthCm / 100;
+        this.GARDEN_HEIGHT = garten.lengthCm / 100;
+        this.uebernehmePlan(plan);
+        this.gespeicherterPlan = JSON.stringify(this.erstellePlan());
+        this.updateCanvas();
+      },
+      error: () => {
+        this.gartenFehler = 'Der Garten konnte nicht geladen werden.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  speichern(): void {
+    if (!this.gartenId || !this.kannSpeichern) {
+      return;
+    }
+
+    const plan = this.erstellePlan();
+    this.speichert = true;
+    this.speicherFehler = '';
+
+    this.gardenApi.savePlan(this.gartenId, plan).subscribe({
+      next: () => {
+        this.gespeicherterPlan = JSON.stringify(plan);
+        this.speichert = false;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.speicherFehler = 'Speichern fehlgeschlagen. Bitte versuche es noch einmal.';
+        this.speichert = false;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  private erstellePlan(): GardenPlan {
+    return {
+      plants: this.platzierteObjekte.map(objekt => ({
+        plantId: objekt.pflanze.id,
+        xCm: inCm(objekt.x),
+        yCm: inCm(objekt.y)
+      })),
+      areas: this.flaechen.map(flaeche => ({
+        shape: FORMEN[flaeche.typ],
+        kind: ARTEN[flaeche.flaechenart],
+        xCm: inCm(flaeche.x),
+        yCm: inCm(flaeche.y),
+        widthCm: flaeche.breite === undefined ? null : inCm(flaeche.breite),
+        lengthCm: flaeche.hoehe === undefined ? null : inCm(flaeche.hoehe),
+        radiusCm: flaeche.radius === undefined ? null : inCm(flaeche.radius),
+        points: (flaeche.punkte ?? []).map(punkt => ({ xCm: inCm(punkt.x), yCm: inCm(punkt.y) }))
+      }))
+    };
+  }
+
+  private uebernehmePlan(plan: GardenPlan): void {
+    const pflanzen = new Map(this.pflanzen.map(pflanze => [pflanze.id, pflanze]));
+
+    this.platzierteObjekte = plan.plants.flatMap(platziert => {
+      const pflanze = pflanzen.get(platziert.plantId);
+      return pflanze
+        ? [{ id: this.nextObjectId++, pflanze, x: platziert.xCm / 100, y: platziert.yCm / 100 }]
+        : [];
+    });
+
+    this.flaechen = plan.areas.map(area => ({
+      id: this.nextAreaId++,
+      typ: schluessel(FORMEN, area.shape),
+      flaechenart: schluessel(ARTEN, area.kind),
+      x: area.xCm / 100,
+      y: area.yCm / 100,
+      breite: area.widthCm === null ? undefined : area.widthCm / 100,
+      hoehe: area.lengthCm === null ? undefined : area.lengthCm / 100,
+      radius: area.radiusCm === null ? undefined : area.radiusCm / 100,
+      punkte: area.points?.length
+        ? area.points.map(punkt => ({ x: punkt.xCm / 100, y: punkt.yCm / 100 }))
+        : undefined
+    }));
   }
 
   ngAfterViewInit(): void {
@@ -288,89 +451,37 @@ export class PlannerComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   // =====================================================
-  // CSV LADEN
+  // PFLANZEN LADEN
   // =====================================================
 
   private ladePflanzen(): void {
-    this.http.get('/pflanzen.csv', { responseType: 'text' }).subscribe({
-      next: (csv) => {
-        this.pflanzen = this.parseCsv(csv);
+    this.catalogApi.getPlants().subscribe({
+      next: (pflanzen) => {
+        this.pflanzen = pflanzen.map(pflanze => this.zuPflanze(pflanze));
         this.geladen = true;
+        this.cdr.markForCheck();
+
+        if (this.gartenId) {
+          this.ladeGarten(this.gartenId);
+        }
       },
       error: (error) => {
         console.error('Fehler beim Laden der Pflanzen:', error);
         this.ladeFehler = 'Der Pflanzenkatalog konnte nicht geladen werden.';
         this.geladen = true;
+        this.cdr.markForCheck();
       }
     });
   }
 
-  private parseCsv(csv: string): Pflanze[] {
-    const zeilen = csv
-      .replace(/^\uFEFF/, '')
-      .split(/\r?\n/)
-      .filter(zeile => zeile.trim() !== '');
-
-    if (zeilen.length < 2) {
-      return [];
-    }
-
-    const kopfzeile = this.splitCsvZeile(zeilen[0]);
-
-    return zeilen.slice(1).map(zeile => {
-      const werte = this.splitCsvZeile(zeile);
-      const datensatz: Record<string, string> = {};
-
-      kopfzeile.forEach((kopf, index) => {
-        datensatz[kopf.trim()] = werte[index]?.trim() ?? '';
-      });
-
-      return {
-        lateinischername: datensatz['lateinischername'] ?? '',
-        pflanzentyp: datensatz['pflanzentyp'] ?? '',
-        deutschername: datensatz['deutschername'] ?? '',
-        wuchshoehe: Number(datensatz['wuchshoehe']) || 0,
-        wuchsbreite: Number(datensatz['wuchsbreite']) || 0,
-        bluetenfarbe: datensatz['bluetenfarbe'] ?? '',
-        bluetezeit: datensatz['bluetezeit'] ?? '',
-        immergruen: datensatz['immergruen'] ?? '',
-        standort: datensatz['standort'] ?? '',
-        boden: datensatz['boden'] ?? '',
-        preis: Number(datensatz['preis']) || 0,
-        heimat: datensatz['heimat'] ?? '',
-        insektenfreundlich: datensatz['insektenfreundlich'] ?? ''
-      };
-    });
-  }
-
-  private splitCsvZeile(zeile: string): string[] {
-    const ergebnis: string[] = [];
-    let aktuellerWert = '';
-    let innerhalbAnfuehrungszeichen = false;
-
-    for (let i = 0; i < zeile.length; i++) {
-      const zeichen = zeile[i];
-
-      if (zeichen === '"') {
-        if (
-          innerhalbAnfuehrungszeichen &&
-          zeile[i + 1] === '"'
-        ) {
-          aktuellerWert += '"';
-          i++;
-        } else {
-          innerhalbAnfuehrungszeichen = !innerhalbAnfuehrungszeichen;
-        }
-      } else if (zeichen === ';' && !innerhalbAnfuehrungszeichen) {
-        ergebnis.push(aktuellerWert);
-        aktuellerWert = '';
-      } else {
-        aktuellerWert += zeichen;
-      }
-    }
-
-    ergebnis.push(aktuellerWert);
-    return ergebnis;
+  private zuPflanze(pflanze: Plant): Pflanze {
+    return {
+      id: pflanze.id,
+      lateinischername: pflanze.scientificName,
+      pflanzentyp: PFLANZENTYPEN[pflanze.type],
+      deutschername: pflanze.commonName,
+      wuchsbreite: pflanze.matureWidthCm / 100
+    };
   }
 
   private normalisiere(wert: string): string {
@@ -930,6 +1041,9 @@ export class PlannerComponent implements OnInit, AfterViewInit, OnDestroy {
   // =====================================================
 
   zeichneObjekte(): void {
+    // Konva-Ereignisse laufen an Angular vorbei, darum die Seitenleiste hier aktualisieren.
+    this.cdr.markForCheck();
+
     if (!this.objectLayer) {
       return;
     }
@@ -999,6 +1113,7 @@ export class PlannerComponent implements OnInit, AfterViewInit, OnDestroy {
       gruppe.on('dragend', () => {
         objekt.x = gruppe.x() / this.SCALE;
         objekt.y = gruppe.y() / this.SCALE;
+        this.cdr.markForCheck();
       });
 
       this.objectLayer.add(gruppe);

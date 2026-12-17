@@ -26,5 +26,10 @@ export const routes: Routes = [
     title: 'Gartenplaner – MyGarden',
     loadComponent: () => import('./planner/planner.component').then((m) => m.PlannerComponent),
   },
+  {
+    path: 'planner/:id',
+    title: 'Gartenplaner – MyGarden',
+    loadComponent: () => import('./planner/planner.component').then((m) => m.PlannerComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

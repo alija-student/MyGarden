@@ -683,3 +683,4 @@
   cursor: pointer;
 }
 }
+.save-status { margin: 0.5rem 0 0; color: var(--muted, #68756b); font-size: 0.78rem; }

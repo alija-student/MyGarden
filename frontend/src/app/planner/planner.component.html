@@ -1,20 +1,7 @@
 <div class="planner">
 
   <!-- HEADER -->
-  <header class="planner-header">
-    <div class="header-brand">
-      <div class="logo">M</div>
-      <div class="header-title">
-        <h1>Gartenplaner</h1>
-        <p>Gestalte deinen Garten</p>
-      </div>
-    </div>
-
-    <nav class="header-navigation">
-      <a href="/">Home</a>
-      <a href="/katalog">Katalog</a>
-    </nav>
-  </header>
+  <!-- Eigener Header entfernt: die gemeinsame Navigation aus app.ts steht auf jeder Seite. -->
 
   <!-- HAUPTBEREICH -->
   <main class="planner-layout">
@@ -32,7 +19,7 @@
             Laden
           </button>
 
-          <button type="button" disabled>
+          <button type="button" [disabled]="!kannSpeichern" (click)="speichern()">
             <span>💾</span>
             Speichern
           </button>
@@ -42,6 +29,10 @@
             Objektliste erstellen
           </button>
         </div>
+
+        @if (speicherStatus) {
+          <p class="save-status" role="status">{{ speicherStatus }}</p>
+        }
       </section>
 
       <hr class="panel-divider">
@@ -201,7 +192,7 @@
                 <div class="plant-list">
                   @for (
                     pflanze of gefiltertePflanzen;
-                    track pflanze.lateinischername
+                    track pflanze.id
                   ) {
                     <button
                       type="button"
@@ -560,7 +551,7 @@
 
       <!-- WERKZEUGLEISTE -->
       <div class="workspace-toolbar">
-        <h2>Gartenfläche</h2>
+        <h2>{{ gartenFehler || gartenName || 'Gartenfläche' }}</h2>
 
         <span class="zoom-value">
           {{ GARDEN_WIDTH }} × {{ GARDEN_HEIGHT }} m
