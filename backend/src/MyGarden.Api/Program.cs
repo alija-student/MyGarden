@@ -56,6 +56,22 @@ gardens.MapPost("/", async (CreateGardenRequest request, IGardenService service,
     }
 });
 
+// Everything placed in a garden. PUT replaces the whole plan.
+gardens.MapGet("/{id:guid}/plan", async (Guid id, IGardenPlanService service, CancellationToken ct) =>
+    await service.GetAsync(id, ct) is { } plan ? Results.Ok(plan) : Results.NotFound());
+
+gardens.MapPut("/{id:guid}/plan", async (Guid id, GardenPlanDto plan, IGardenPlanService service, CancellationToken ct) =>
+{
+    try
+    {
+        return await service.SaveAsync(id, plan, ct) ? Results.NoContent() : Results.NotFound();
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.ValidationProblem(new Dictionary<string, string[]> { ["plan"] = [ex.Message] });
+    }
+});
+
 // Catalogue (read-only, filled from backend/tables/csv on startup)
 api.MapGet("/plants", (ICatalogService service, CancellationToken ct) => service.GetPlantsAsync(ct));
 api.MapGet("/bulk-materials", (ICatalogService service, CancellationToken ct) => service.GetBulkMaterialsAsync(ct));

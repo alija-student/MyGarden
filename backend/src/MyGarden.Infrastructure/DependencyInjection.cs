@@ -19,6 +19,7 @@ public static class DependencyInjection
 
         services.AddDbContext<MyGardenDbContext>(options => options.UseNpgsql(connectionString));
         services.AddScoped<IGardenRepository, GardenRepository>();
+        services.AddScoped<IGardenPlanRepository, GardenPlanRepository>();
         services.AddScoped<ICatalogRepository, CatalogRepository>();
         return services;
     }

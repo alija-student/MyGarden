@@ -94,6 +94,50 @@ namespace MyGarden.Infrastructure.Persistence.Migrations
                     b.ToTable("Gardens");
                 });
 
+            modelBuilder.Entity("MyGarden.Domain.Entities.GardenArea", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("GardenId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<double?>("LengthCm")
+                        .HasColumnType("double precision");
+
+                    b.Property<double?>("RadiusCm")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("Shape")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<double?>("WidthCm")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("XCm")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("YCm")
+                        .HasColumnType("double precision");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GardenId");
+
+                    b.ToTable("GardenAreas");
+                });
+
             modelBuilder.Entity("MyGarden.Domain.Entities.GardenObject", b =>
                 {
                     b.Property<Guid>("Id")
@@ -299,6 +343,40 @@ namespace MyGarden.Infrastructure.Persistence.Migrations
                     b.ToTable("PlantPlacements");
                 });
 
+            modelBuilder.Entity("MyGarden.Domain.Entities.GardenArea", b =>
+                {
+                    b.HasOne("MyGarden.Domain.Entities.Garden", null)
+                        .WithMany("Areas")
+                        .HasForeignKey("GardenId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsMany("MyGarden.Domain.Entities.AreaPoint", "Points", b1 =>
+                        {
+                            b1.Property<Guid>("GardenAreaId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<double>("XCm");
+
+                            b1.Property<double>("YCm");
+
+                            b1.HasKey("GardenAreaId", "__synthesizedOrdinal");
+
+                            b1.ToTable("GardenAreas");
+
+                            b1
+                                .ToJson("Points")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("GardenAreaId");
+                        });
+
+                    b.Navigation("Points");
+                });
+
             modelBuilder.Entity("MyGarden.Domain.Entities.PlantPlacement", b =>
                 {
                     b.HasOne("MyGarden.Domain.Entities.Garden", null)
@@ -318,6 +396,8 @@ namespace MyGarden.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("MyGarden.Domain.Entities.Garden", b =>
                 {
+                    b.Navigation("Areas");
+
                     b.Navigation("Placements");
                 });
 #pragma warning restore 612, 618
